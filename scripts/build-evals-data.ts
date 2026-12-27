@@ -28,10 +28,11 @@ for (const judge of judges) {
 const headlineJudge = judges.find((j) => /sonnet/i.test(j)) ?? judges[judges.length - 1];
 const questions = (golden.questions ?? golden).map((g: any) => {
   const row: any = { id: g.id, type: g.type, question: g.question };
+  if (g.must_not_say?.length) row.mustNotSay = g.must_not_say;
   for (const s of SYSTEMS) {
     const r = pick(s, headlineJudge);
     const x = r?.rows.find((y) => y.id === g.id);
-    if (x) row[s] = { status: x.answer?.status, facts: x.scores?.facts ?? null, retrieval: x.scores?.retrieval ?? null, declined: x.scores?.declined ?? null, answer: String(x.answer?.answer ?? '').slice(0, 700) };
+    if (x) row[s] = { status: x.answer?.status, facts: x.scores?.facts ?? null, retrieval: x.scores?.retrieval ?? null, declined: x.scores?.declined ?? null, wrongClaims: x.scores?.wrongClaims ?? null, answer: String(x.answer?.answer ?? '').slice(0, 700) };
   }
   return row;
 });

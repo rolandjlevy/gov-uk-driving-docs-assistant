@@ -20,7 +20,7 @@ Keep the current key in your local `.env`, so eval runs don't use the demo's lim
 
 ## 2. Check the answer keys
 - [ ] For each question in `evals/golden.checklist.md`, open the link and confirm every fact is on the page. Look for missing exceptions too (this is what was wrong in g38).
-- [ ] Where all facts are right, set `checked_on` to that day's date in `evals/golden.json`. Include g38 and g41.
+- [ ] Where all facts are right, set `checked_on` to that day's date in `evals/golden.json`. Include g38 and g41 to g46. Check the `must_not_say` entries too.
 - [ ] Fix any wrong facts before re-running.
 
 ## 3. Re-run the evals
@@ -40,13 +40,13 @@ npm run eval -- --system=agent --judge-model=claude-sonnet-5-5
 
 npm run evals:data
 git add evals data
-git commit -m "Re-run evals on 41 questions"
+git commit -m "Re-run evals on 46 questions"
 git push
 ```
 
 The first three runs use the default judge (`JUDGE_MODEL`, else `MODEL`, else Haiku).
 
-- [ ] After the re-run, update `app/evals/page.tsx`: "40" to 41, the number hand-checked, and the g38 correction sentence.
+- [ ] After the re-run, update `app/evals/page.tsx`: the number hand-checked, and the g38 correction sentence.
 - [ ] Update the note at the top of `evals/golden.json` to match.
 
 Until then, treat the published scores as provisional.

@@ -13,6 +13,8 @@ export interface GoldenQuestion {
   /** ISO date you last checked every fact against the live pages. Null until you have. */
   checked_on: string | null;
   notes?: string;
+  /** Wrong claims an answer must not make. Scored separately from key_facts. */
+  must_not_say?: string[];
 }
 
 export const TARGET_COUNTS: Record<QuestionType, number> = { single_page: 24, multi_page: 6, not_covered: 5, recently_changed: 5 };

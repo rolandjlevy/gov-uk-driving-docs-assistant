@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normaliseUrl, parseReply } from './answer.js';
-import { judgeDecline, judgeFacts, parseDecline, parseJudge, scoreCode, summarise } from './score.js';
+import { judgeDecline, judgeFacts, parseDecline, parseJudge, scoreCode, summarise , judgeForbidden } from './score.js';
 import { formatExtracts, modelAlone, oneSearchRag } from './systems.js';
 import type { GoldenQuestion } from './golden.js';
 
@@ -95,5 +95,20 @@ describe('judgeDecline', () => {
     const empty = (await judgeDecline(mk(''), 'm', 'q', 'a'));
     expect(empty.declined).toBeNull();
     expect(empty.usage.inputTokens).toBe(2); // retried once
+  });
+});
+
+describe('judgeForbidden', () => {
+  const reply = (text: string) => ({ messages: { create: async () => ({ content: [{ type: 'text', text }], usage: { input_tokens: 1, output_tokens: 1 } }) } }) as any;
+
+  it('skips the model call when nothing is listed', async () => {
+    const r = await judgeForbidden({ messages: { create: async () => { throw new Error('called'); } } } as any, 'm', q({}), 'a');
+    expect(r.results).toEqual([]);
+  });
+
+  it('returns one flag per claim, and null when the reply is unreadable', async () => {
+    const withClaims = q({ must_not_say: ['x', 'y'] });
+    expect((await judgeForbidden(reply('[true,false]'), 'm', withClaims, 'a')).results).toEqual([true, false]);
+    expect((await judgeForbidden(reply('no idea'), 'm', withClaims, 'a')).results).toBeNull();
   });
 });

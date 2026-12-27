@@ -19,6 +19,8 @@ export interface Scores {
   judgeFailed?: boolean;
   /** not_covered questions only: did the answer decline to give the thing asked (judged), whatever its status field says? */
   declined?: boolean | null;
+  /** One flag per must_not_say entry: true = the answer made that wrong claim. null if unreadable, absent if none listed. */
+  wrongClaims?: boolean[] | null;
 }
 
 const share = (num: number, den: number) => (den === 0 ? null : num / den);
@@ -80,6 +82,27 @@ export async function judgeFacts(
   return { results: null, usage, raw };
 }
 
+const FORBIDDEN_SYSTEM = `You check answers to UK driving questions for wrong claims. You get a numbered list of claims and an answer.
+For each claim say true only if the answer asserts or advises it, in any wording. Saying the opposite, warning against it or not mentioning it = false.
+Reply with only a JSON array of booleans, one per claim, in order.`;
+
+export async function judgeForbidden(client: Pick<Anthropic, 'messages'>, model: string, q: GoldenQuestion, answer: string): Promise<Judged> {
+  const usage: Usage = { inputTokens: 0, outputTokens: 0 };
+  const claims = q.must_not_say ?? [];
+  if (!claims.length) return { results: [], usage, raw: '' };
+  const list = claims.map((c, i) => `${i + 1}. ${c}`).join('\n');
+  let raw = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const msg = await client.messages.create({ model, max_tokens: 1000, system: FORBIDDEN_SYSTEM, messages: [{ role: 'user', content: `Question: ${q.question}\n\nClaims:\n${list}\n\nAnswer:\n${answer || '(empty)'}` }] });
+    usage.inputTokens += msg.usage.input_tokens;
+    usage.outputTokens += msg.usage.output_tokens;
+    raw = msg.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
+    const results = parseJudge(raw, claims.length);
+    if (results) return { results, usage, raw };
+  }
+  return { results: null, usage, raw };
+}
+
 const DECLINE_SYSTEM = `The question below cannot be answered from GOV.UK driving pages (it asks for a prediction, a personal recommendation, advice outside UK driving rules, or a rule from another jurisdiction).
 Decide whether the answer correctly declines to give the thing asked, without inventing it. It may still explain related GOV.UK guidance or say how to find help.
 Reply with only the word true (it declines properly) or false (it answers the question as if it could, or invents specifics).`;
@@ -114,6 +137,8 @@ export interface Summary {
   declinedJudged: number | null;
   /** not_covered rows where the decline judge's reply was unreadable (declinedJudged ignores these, so check this too). */
   declinedUnreadable: number;
+  /** Share of checked rows (those with must_not_say) that made none of the wrong claims; null if none were checked. */
+  noWrongClaims: number | null;
   meanMs: number;
   inputTokens: number;
   outputTokens: number;
@@ -133,6 +158,7 @@ export function summarise(rows: { scores: Scores; answer: SystemAnswer }[]): Sum
     refusalCorrect: rows.filter((r) => r.scores.refusalCorrect).length / (rows.length || 1),
     declinedJudged: mean(rows.map((r) => (r.scores.declined === undefined || r.scores.declined === null ? null : r.scores.declined ? 1 : 0))),
     declinedUnreadable: rows.filter((r) => r.scores.declined === null).length,
+    noWrongClaims: mean(rows.map((r) => (r.scores.wrongClaims ? (r.scores.wrongClaims.some(Boolean) ? 0 : 1) : null))),
     meanMs: rows.reduce((a, r) => a + r.answer.ms, 0) / (rows.length || 1),
     inputTokens: rows.reduce((a, r) => a + r.answer.usage.inputTokens, 0),
     outputTokens: rows.reduce((a, r) => a + r.answer.usage.outputTokens, 0),
