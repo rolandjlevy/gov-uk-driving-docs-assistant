@@ -24,3 +24,4 @@ th, td { border-bottom:1px solid var(--line); padding:.4rem .5rem; text-align:ri
 th { background:var(--soft); } td.best { font-weight:700; }
 details { margin:.6rem 0; } summary { cursor:pointer; }
 .cav li { margin:.4rem 0; }
+.about { margin-top:2.5rem; border-top:1px solid var(--line); }

@@ -10,7 +10,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB">
       <body>
-        <header className="top"><a href="/">GOV.UK driving docs assistant</a><nav><a href="/">Ask</a><a href="/evals">Evals</a></nav></header>
+        <header className="top"><a href="/">GOV.UK driving docs assistant</a><nav><a href="/">Ask</a><a href="/evals">Evals</a><a href="/#about">About</a></nav></header>
         <main>{children}</main>
         <footer>
           Unofficial demo and not GOV.UK. Answers can be wrong: check the linked page before you rely on one.
