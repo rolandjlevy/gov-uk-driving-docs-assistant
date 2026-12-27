@@ -396,3 +396,13 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 - [ ] **There is a 5% surcharge for paying monthly or every 6 months, none for yearly**
   - https://www.gov.uk/vehicle-tax-direct-debit
   - closest line: "To change how often you pay (for example, from every 6 months to monthly), you have to cancel your Direct Debit and then tax your vehicle again."
+
+
+## g41 (single_page) I've sold my car but I don't have the log book. How do I tell DVLA?
+
+- [ ] **You must write to DVLA; you cannot use the online service without the log book**
+  - https://www.gov.uk/sold-bought-vehicle
+
+- [ ] **The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address**
+  - https://www.gov.uk/sold-bought-vehicle
+
