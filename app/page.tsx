@@ -34,7 +34,10 @@ export default function Home() {
       <form onSubmit={(e) => { e.preventDefault(); ask(q); }}>
         <label htmlFor="q">Your question</label>
         <textarea id="q" value={q} maxLength={500} onChange={(e) => setQ(e.target.value)} />
-        <button disabled={busy || q.trim().length < 3}>{busy ? 'Searching GOV.UK…' : 'Ask'}</button>
+        <button disabled={busy || q.trim().length < 3} aria-busy={busy}>
+          {busy ? 'Searching GOV.UK…' : 'Ask'}
+          {busy && <span className="spinner" aria-hidden="true" />}
+        </button>
       </form>
       <div className="chips">{EXAMPLES.map((e) => <button key={e} type="button" onClick={() => { setQ(e); ask(e); }}>{e}</button>)}</div>
       {reply && 'error' in reply && <div className="card err">{reply.error}</div>}

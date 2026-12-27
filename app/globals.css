@@ -10,6 +10,9 @@ h1 { font-size:1.9rem; margin:.2rem 0 .5rem; } h2 { font-size:1.3rem; margin-top
 textarea { width:100%; font:inherit; padding:.6rem; border:2px solid var(--ink); min-height:5rem; }
 button { font:inherit; background:var(--green); color:#fff; border:0; padding:.6rem 1.1rem; cursor:pointer; margin-top:.5rem; }
 button:disabled { opacity:.6; cursor:wait; }
+.spinner { display:inline-block; width:1em; height:1em; margin-left:.5em; vertical-align:-.15em; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:spin .75s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration:2s; } }
 .chips { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0; }
 .chips button { background:var(--soft); color:var(--blue); border:1px solid var(--line); margin:0; padding:.3rem .6rem; font-size:.9rem; }
 .card { border-left:6px solid var(--green); background:var(--soft); padding:1rem; margin-top:1.2rem; white-space:pre-wrap; }
