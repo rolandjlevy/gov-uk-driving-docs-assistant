@@ -89,7 +89,7 @@ export default function Evals() {
       <ul className="cav">
         <li>One run per system. Language-model answers vary, so small gaps are not proof.</li>
         <li>40 questions written by one person, so this is a demo-sized test, not a benchmark.</li>
-        <li>The key facts were drafted by Claude from the GOV.UK page text. I hand-checked 10 of the 40 questions against the live pages and found no errors; the rest are not hand-checked.</li>
+        <li>The key facts were drafted by Claude from the GOV.UK page text. I hand-checked 10 of the 40 questions against the live pages; the rest are not hand-checked. A later check found that the g38 key fact was incomplete. The scores shown were measured before it was corrected.</li>
         <li>Some facts were loosened or split after I saw early results, under one rule: only what a correct answer must say, one claim per fact. That makes the later scores less independent than a test fixed in advance.</li>
         <li>The judge is from the same model family as the answerers. I ran a second judge to see whether it changed the picture.</li>
         <li>The agent is close to the ceiling of this question set, so the set cannot separate it from a better system. A high score is not a claim that it is nearly perfect.</li>

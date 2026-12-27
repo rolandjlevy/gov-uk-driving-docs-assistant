@@ -1,8 +1,8 @@
 # GOV.UK driving docs assistant
 
-An agent that answers UK driving questions from GOV.UK pages, cites the exact page behind every answer, says so when the pages don't cover a question, and is scored automatically against a hand-checked golden set.
+An agent that answers UK driving questions from GOV.UK pages, cites the exact page behind every answer, says so when the pages don't cover a question, and is scored automatically against a 40-question golden set (only partly hand-checked so far).
 
-**Unofficial.** Not affiliated with GOV.UK or the DVLA, and not legal advice. GOV.UK content is used under the Open Government Licence: check the current licence page and add the attribution it asks for before publishing.
+**Unofficial.** Not affiliated with GOV.UK or the DVLA, and not legal advice. GOV.UK content is used under the Open Government Licence v3.0.
 
 The app is the demo; the Evals page is the point. The full plan is in the project spec (stages below).
 
@@ -12,15 +12,15 @@ View the [live demo](https://gov-uk-driving-docs-assistant.vercel.app)
 
 | Stage | What | State |
 | --- | --- | --- |
-| 1 | Pre-check: does the model already know this slice? | Scripts ready, needs your API key and hand-marking |
+| 1 | Pre-check: does the model already know this slice? | Scripts ready; no results saved in the repo |
 | 2 | Ingest: fetch, chunk, embed, store in pgvector | Done: 70 pages, 797 chunks in Neon |
-| 3 | Golden set (40 questions) | 35 questions drafted; facts and 5 recently-changed questions still to write |
-| 4 | Baselines and eval harness | Not started |
-| 5 | Agent loop (`search_docs`, `read_page`) | Not started |
-| 6 | Tracing and cost | Not started |
-| 7 | Experiments | Not started |
-| 8 | Public app and Evals page | Not started |
-| 9 | Case study | Not started |
+| 3 | Golden set (40 questions) | Written; key facts drafted by Claude, not all hand-checked (`npm run golden:check` shows the count) |
+| 4 | Baselines and eval harness | Done |
+| 5 | Agent loop (`search_docs`, `read_page`) | Done |
+| 6 | Tracing and cost | Not done (runs record tokens and time) |
+| 7 | Experiments | Not done |
+| 8 | Public app and Evals page | Done: live on Vercel |
+| 9 | Case study | Not done |
 
 ## Setup
 
@@ -99,14 +99,8 @@ scripts/golden-*.ts         check the golden set and dump the pages it cites
 src/eval/golden.ts          golden set schema and validation
 scripts/precheck.ts         stage 1 pre-check
 data/slice.json             the pages in scope
-evals/                      pre-check questions now; the golden set from stage 3
+evals/                      pre-check questions, golden set and saved eval runs
 ```
-
-## Open decisions
-
-- Embedding model and provider (Anthropic doesn't offer embeddings).
-- Licence for this repo.
-- Whether visitor questions are logged.
 
 ## Stage 8: the public app
 
