@@ -49,7 +49,7 @@ const TOOLS: Anthropic.Tool[] = [
       type: 'object',
       properties: {
         status: { type: 'string', enum: ['answered', 'not_covered'] },
-        answer: { type: 'string', description: 'Short, specific answer (figures, deadlines, conditions). For not_covered, one line on what is missing.' },
+        answer: { type: 'string', description: 'Short, specific answer (figures, deadlines, conditions). For not_covered, say what is missing in a line or two.' },
         sources: { type: 'array', items: { type: 'string' }, description: 'URLs of the pages you relied on. Required when answered.' },
       },
       required: ['status', 'answer', 'sources'],
@@ -59,7 +59,8 @@ const TOOLS: Anthropic.Tool[] = [
 
 export const AGENT_SYSTEM = `You answer UK driving and vehicle questions using ONLY the GOV.UK pages you can search. Never answer from memory.
 Search first. If a passage is incomplete or the question has several parts, search again with different words or read the whole page. You have at most ${MAX_SEARCHES} searches.
-When you have enough, call finish. Cite only URLs you retrieved. If the pages do not answer the question (it is outside UK driving rules, or about another country, or personal advice), call finish with status "not_covered" rather than guessing.`;
+When you have enough, call finish. Cite only URLs you retrieved. If the pages do not answer the question (it is outside UK driving rules, or about another country, or personal advice), call finish with status "not_covered" rather than guessing.
+Judge the status by the specific thing asked. If the pages only give related guidance (for example a maximum fee when asked which business is cheapest), the status is "not_covered", not "answered". You may mention the related guidance in the answer.`;
 
 const hitText = (hits: SearchHit[]) =>
   hits.length ? hits.map((h, i) => `[${i + 1}] ${h.url}\n${h.pageTitle} > ${h.heading}\n${h.text}`).join('\n\n') : 'No results.';
