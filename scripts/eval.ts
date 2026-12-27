@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { getPageChunks, getPool } from '../src/db/db.js';
 import { searchDocs } from '../src/search/search.js';
 import { SYSTEMS, type SystemName } from '../src/eval/systems.js';
-import { judgeDecline, judgeFacts, scoreCode, summarise, type Scores } from '../src/eval/score.js';
+import { judgeDecline, judgeFacts, judgeForbidden, scoreCode, summarise, type Scores } from '../src/eval/score.js';
 import type { GoldenQuestion } from '../src/eval/golden.js';
 
 const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1];
@@ -38,9 +38,11 @@ for (const q of questions) {
   const judgeFailed = judged.results === null;
   if (judgeFailed) console.warn(`  ! ${q.id}: judge reply unreadable, row not scored`);
   const dec = q.type === 'not_covered' ? await judgeDecline(client, judgeModel, q.question, answer.answer) : null;
-  const scores: Scores = { ...code, facts, factResults: judged.results ?? [], judgeFailed, declined: dec ? dec.declined : undefined };
+  const wrong = q.must_not_say?.length ? await judgeForbidden(client, judgeModel, q, answer.answer) : null;
+  if (wrong && !wrong.results) console.warn(`  ! ${q.id}: wrong-claim judge reply unreadable`);
+  const scores: Scores = { ...code, facts, factResults: judged.results ?? [], judgeFailed, declined: dec ? dec.declined : undefined, wrongClaims: wrong ? wrong.results : undefined };
   rows.push({ id: q.id, type: q.type, question: q.question, keyFacts: q.key_facts, answer, scores, judgeUsage: judged.usage, judgeRaw: judged.raw });
-  console.log(`${q.id} ${q.type.padEnd(16)} facts=${facts === null ? '-' : facts.toFixed(2)} retr=${code.retrieval ?? '-'} refusal=${code.refusalCorrect ? 'ok' : 'WRONG'}${dec ? ` declined=${dec.declined}` : ''} ${answer.ms}ms`);
+  console.log(`${q.id} ${q.type.padEnd(16)} facts=${facts === null ? '-' : facts.toFixed(2)} retr=${code.retrieval ?? '-'} refusal=${code.refusalCorrect ? 'ok' : 'WRONG'}${dec ? ` declined=${dec.declined}` : ''}${wrong?.results?.some(Boolean) ? ' WRONG-CLAIM' : ''} ${answer.ms}ms`);
 }
 await pool?.end();
 

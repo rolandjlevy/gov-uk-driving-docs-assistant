@@ -31,12 +31,20 @@ export default function Evals() {
   };
   const failures = (d.agentFailures as string[]).map((id) => d.questions.find((q: any) => q.id === id)).filter(Boolean);
 
+  const total = get('agent', head)?.all?.n ?? d.questions.length;
+  // Questions with listed wrong claims, shown only once a run has checked them.
+  const traps = d.questions.filter((q: any) => q.mustNotSay && SYS.some(([s]) => q[s]?.wrongClaims));
+  const verdict = (r: any) => {
+    if (!r?.wrongClaims) return '–';
+    return r.wrongClaims.some(Boolean) ? 'wrong claim' : 'clean';
+  };
+
   return (
     <>
       <h1>Evals</h1>
-      <p>Each system answers the same 40 hand-written questions. Code scores the citations and refusals, and a language-model judge checks the answer against the key facts a correct answer must state. Answers are judged by <code>{head}</code>.</p>
+      <p>Each system answers the same {total} hand-written questions. Code scores the citations and refusals, and a language-model judge checks the answer against the key facts a correct answer must state. Answers are judged by <code>{head}</code>.</p>
 
-      <h2>Three systems, 40 questions</h2>
+      <h2>Three systems, {total} questions</h2>
       <table>
         <thead><tr><th></th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
         <tbody>
@@ -45,9 +53,10 @@ export default function Evals() {
           <tr><td>Cited pages were retrieved</td>{SYS.map(([s]) => cell(s, 'citationValid'))}</tr>
           <tr><td>Answered vs refused correctly</td>{SYS.map(([s]) => cell(s, 'refusalCorrect'))}</tr>
           <tr><td>Not-covered declined properly (judged)</td>{SYS.map(([s]) => cell(s, 'declinedJudged'))}</tr>
+          {SYS.some(([s]) => typeof get(s, head)?.all?.noWrongClaims === 'number') && <tr><td>Avoided listed wrong claims</td>{SYS.map(([s]) => cell(s, 'noWrongClaims'))}</tr>}
           <tr><td>Mean time per question</td>{SYS.map(([s]) => cell(s, 'meanMs', secs, true))}</tr>
-          <tr><td>Input tokens, all 40</td>{SYS.map(([s]) => cell(s, 'inputTokens', num, true))}</tr>
-          <tr><td>Output tokens, all 40</td>{SYS.map(([s]) => cell(s, 'outputTokens', num, true))}</tr>
+          <tr><td>Input tokens, all {total}</td>{SYS.map(([s]) => cell(s, 'inputTokens', num, true))}</tr>
+          <tr><td>Output tokens, all {total}</td>{SYS.map(([s]) => cell(s, 'outputTokens', num, true))}</tr>
         </tbody>
       </table>
       <p className="muted">{SYS.map(([, l, desc]) => `${l}: ${desc}`).join(' ')} Bold is the best value in the row. Cost is shown as tokens, not pounds, because prices change.</p>
@@ -71,6 +80,17 @@ export default function Evals() {
         ))}</tbody>
       </table>
 
+      {traps.length > 0 && (
+        <>
+          <h2>Questions designed to catch mistakes</h2>
+          <p>Each lists claims a correct answer must not make. “Clean” means the judge found none of them. It does not mean the whole answer is right.</p>
+          <table>
+            <thead><tr><th>Question</th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
+            <tbody>{traps.map((q: any) => <tr key={q.id}><td>{q.id} · {q.question}<br /><span className="muted">Must not say: {q.mustNotSay.join('; ')}</span></td>{SYS.map(([s]) => <td key={s}>{verdict(q[s])}</td>)}</tr>)}</tbody>
+          </table>
+        </>
+      )}
+
       <h2>Where the agent still fails</h2>
       {failures.length === 0 && <p>No question fell below the failure threshold in this run.</p>}
       {failures.map((q: any) => (
@@ -80,7 +100,7 @@ export default function Evals() {
       ))}
 
       <h2>Every question</h2>
-      <details><summary>Show all 40 rows</summary>
+      <details><summary>Show all {total} rows</summary>
         <table><thead><tr><th>Question</th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
           <tbody>{d.questions.map((q: any) => <tr key={q.id}><td>{q.id} · {q.question}</td>{SYS.map(([s]) => <td key={s}>{q[s]?.status === 'not_covered' ? 'refused' : pct(q[s]?.facts)}</td>)}</tr>)}</tbody></table>
       </details>
@@ -88,8 +108,8 @@ export default function Evals() {
       <h2>What these numbers do not show</h2>
       <ul className="cav">
         <li>One run per system. Language-model answers vary, so small gaps are not proof.</li>
-        <li>40 questions written by one person, so this is a demo-sized test, not a benchmark.</li>
-        <li>The key facts were drafted by Claude from the GOV.UK page text. I hand-checked 10 of the 40 questions against the live pages; the rest are not hand-checked. A later check found that the g38 key fact was incomplete. The scores shown were measured before it was corrected.</li>
+        <li>{total} questions written by one person, so this is a demo-sized test, not a benchmark.</li>
+        <li>The key facts were drafted by Claude from the GOV.UK page text. I hand-checked 10 of the first 40 questions against the live pages; the rest are not hand-checked. A later check found that the g38 key fact was incomplete. The scores shown were measured before it was corrected.</li>
         <li>Some facts were loosened or split after I saw early results, under one rule: only what a correct answer must say, one claim per fact. That makes the later scores less independent than a test fixed in advance.</li>
         <li>The judge is from the same model family as the answerers. I ran a second judge to see whether it changed the picture.</li>
         <li>The agent is close to the ceiling of this question set, so the set cannot separate it from a better system. A high score is not a claim that it is nearly perfect.</li>

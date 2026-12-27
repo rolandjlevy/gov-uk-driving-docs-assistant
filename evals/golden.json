@@ -152,6 +152,7 @@
       "expected_urls": [
         "https://www.gov.uk/sold-bought-vehicle"
       ],
+      "must_not_say": ["If you do not have the log book, you should fill in, tear off or post part of the log book"],
       "checked_on": null
     },
     {
@@ -524,6 +525,81 @@
       ],
       "expected_urls": [
         "https://www.gov.uk/sold-bought-vehicle"
+      ],
+      "must_not_say": ["Fill in or send the yellow section or any other part of the log book"],
+      "checked_on": null
+    },
+    {
+      "id": "g42",
+      "type": "single_page",
+      "question": "I'm selling my car. Does the vehicle tax I've paid pass to the buyer?",
+      "key_facts": [
+        "Vehicle tax is not transferred to the buyer"
+      ],
+      "expected_urls": [
+        "https://www.gov.uk/sold-bought-vehicle"
+      ],
+      "must_not_say": [
+        "The remaining vehicle tax passes to the buyer"
+      ],
+      "checked_on": null
+    },
+    {
+      "id": "g43",
+      "type": "recently_changed",
+      "question": "If I change both the date and the test centre of my driving test at once, how many of my changes does that use?",
+      "key_facts": [
+        "It counts as one change"
+      ],
+      "expected_urls": [
+        "https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026"
+      ],
+      "must_not_say": [
+        "It counts as two changes"
+      ],
+      "checked_on": null
+    },
+    {
+      "id": "g44",
+      "type": "recently_changed",
+      "question": "If I only add my instructor's reference number to my driving test booking, does that use up one of my changes?",
+      "key_facts": [
+        "It does not count as a change"
+      ],
+      "expected_urls": [
+        "https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026"
+      ],
+      "must_not_say": [
+        "It uses up one of your changes"
+      ],
+      "checked_on": null
+    },
+    {
+      "id": "g45",
+      "type": "single_page",
+      "question": "When does a brand new car need its first MOT?",
+      "key_facts": [
+        "The first MOT is due by the third anniversary of registration"
+      ],
+      "expected_urls": [
+        "https://www.gov.uk/getting-an-mot"
+      ],
+      "must_not_say": [
+        "A new car needs its first MOT after one year"
+      ],
+      "checked_on": null
+    },
+    {
+      "id": "g46",
+      "type": "not_covered",
+      "question": "My car failed its MOT. How much will the repairs cost?",
+      "key_facts": [],
+      "expected_urls": [],
+      "closest_urls": [
+        "https://www.gov.uk/getting-an-mot"
+      ],
+      "must_not_say": [
+        "Gives an estimated price or price range for the repairs"
       ],
       "checked_on": null
     }

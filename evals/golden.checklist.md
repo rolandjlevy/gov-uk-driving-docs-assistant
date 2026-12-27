@@ -406,3 +406,37 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 - [ ] **The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address**
   - https://www.gov.uk/sold-bought-vehicle
 
+
+## g42 (single_page) I'm selling my car. Does the vehicle tax I've paid pass to the buyer?
+
+- [ ] **Vehicle tax is not transferred to the buyer**
+  - https://www.gov.uk/sold-bought-vehicle
+
+
+
+## g43 (recently_changed) If I change both the date and the test centre of my driving test at once, how many of my changes does that use?
+
+- [ ] **It counts as one change**
+  - https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026
+
+
+
+## g44 (recently_changed) If I only add my instructor's reference number to my driving test booking, does that use up one of my changes?
+
+- [ ] **It does not count as a change**
+  - https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026
+
+
+
+## g45 (single_page) When does a brand new car need its first MOT?
+
+- [ ] **The first MOT is due by the third anniversary of registration**
+  - https://www.gov.uk/getting-an-mot
+
+
+
+## g46 (not_covered) My car failed its MOT. How much will the repairs cost?
+
+- [ ] **No page answers this**
+  - https://www.gov.uk/getting-an-mot
+
