@@ -50,6 +50,13 @@ export default function Home() {
           )}
         </div>
       )}
+      <section id="about" className="about">
+        <h2>About this project</h2>
+        <p>I built this to show how to build an AI agent and measure whether it works. It searches 70 GOV.UK driving and vehicle pages, can read a full page when needed, and cites what it used.</p>
+        <p>I use evals to measure it: the same questions go to the model on its own, to a single search and to the agent, and a second model scores each answer against expected facts. The expected facts are only partly checked by hand so far. <a href="/evals">See the results</a>, including where it fails.</p>
+        <p>It can still get things wrong. Your question is sent to Anthropic and Voyage AI to be answered; this app doesn&apos;t save it.</p>
+        <p><a href="https://github.com/rolandjlevy/gov-uk-driving-docs-assistant">Source code</a> · Built by <a href="https://rolandlevy.co.uk">Roland Levy</a></p>
+      </section>
     </>
   );
 }
