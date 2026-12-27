@@ -367,9 +367,9 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 
 ## g38 (recently_changed) If I want to move my driving test to a different test centre, where can I move it to?
 
-- [ ] **You can only move your test to one of the 3 nearest test centres to where it is booked**
+- [ ] **You can only move your test to one of the 3 test centres nearest to where it is currently booked, or to the centre you first booked at on that booking**
   - https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026
-  - closest line: "You can use your second change to move your test to the 3 centres nearest to Sheffield (Handsworth). These are:"
+  - closest line: check both options on the live page: the 3 nearest centres, and the centre first booked at
 
 
 ## g39 (recently_changed) The mileage on my MOT record is wrong. How do I get it corrected?
