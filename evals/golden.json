@@ -513,6 +513,19 @@
         "https://www.gov.uk/vehicle-tax-direct-debit"
       ],
       "checked_on": null
+    },
+    {
+      "id": "g41",
+      "type": "single_page",
+      "question": "I've sold my car but I don't have the log book. How do I tell DVLA?",
+      "key_facts": [
+        "You must write to DVLA; you cannot use the online service without the log book",
+        "The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address"
+      ],
+      "expected_urls": [
+        "https://www.gov.uk/sold-bought-vehicle"
+      ],
+      "checked_on": null
     }
   ]
 }
