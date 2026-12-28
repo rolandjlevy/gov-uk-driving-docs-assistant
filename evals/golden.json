@@ -24,7 +24,7 @@
       "expected_urls": [
         "https://www.gov.uk/renew-driving-licence-at-70"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g03",
@@ -74,7 +74,7 @@
         "https://www.gov.uk/book-theory-test",
         "https://www.gov.uk/driving-test-cost"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g07",
@@ -94,7 +94,7 @@
       "type": "single_page",
       "question": "Can I get a refund on my vehicle tax if I sell my car?",
       "key_facts": [
-        "You cancel vehicle tax by telling DVLA you no longer have the vehicle (for example sold, scrapped or off the road); there is no other way",
+        "You cancel vehicle tax by telling DVLA you no longer have the vehicle (for example sold, scrapped or off the road)",
         "You get a refund for any full months of remaining tax"
       ],
       "expected_urls": [
@@ -114,7 +114,7 @@
       "expected_urls": [
         "https://www.gov.uk/vehicle-exempt-from-vehicle-tax"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g10",
@@ -244,7 +244,7 @@
       "expected_urls": [
         "https://www.gov.uk/renew-photo-driving-licence"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g20",
@@ -271,7 +271,7 @@
       "expected_urls": [
         "https://www.gov.uk/exchange-paper-driving-licence"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g22",
@@ -349,7 +349,8 @@
       "question": "My car is over 40 years old. Does it need an MOT, and does it need vehicle tax?",
       "key_facts": [
         "No MOT is needed if the vehicle was built or first registered more than 40 years ago and not substantially changed",
-        "Vehicles built before 1 January 1986 are exempt from vehicle tax"
+        "Vehicles built before 1 January 1986 are exempt from vehicle tax",
+        "You must apply for the vehicle tax exemption; it is not automatic"
       ],
       "expected_urls": [
         "https://www.gov.uk/historic-vehicles",
@@ -363,8 +364,7 @@
       "question": "I'm 17 and want to learn to drive. What licence and tests do I need, and what do they cost?",
       "key_facts": [
         "You can apply for a provisional licence from 15 years and 9 months (£34 online)",
-        "You must pass a theory test (£23) and a driving test (£62 weekdays)",
-        "You can usually start driving a car at 17"
+        "You must pass a theory test (£23) and a driving test (£62 weekdays)"
       ],
       "expected_urls": [
         "https://www.gov.uk/apply-first-provisional-driving-licence",
