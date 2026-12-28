@@ -206,7 +206,7 @@
         "https://www.gov.uk/reapply-licence-revoked",
         "https://www.gov.uk/driving-disqualifications"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g17",
@@ -232,7 +232,7 @@
       "expected_urls": [
         "https://www.gov.uk/driving-eyesight-rules"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g19",
@@ -258,7 +258,7 @@
       "expected_urls": [
         "https://www.gov.uk/driving-licence-codes"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g21",
@@ -293,12 +293,13 @@
       "question": "How do I change my driving test appointment?",
       "key_facts": [
         "You can change a car driving test only 2 times",
-        "You must change it yourself; your instructor is not allowed to"
+        "You must change it yourself; your instructor is not allowed to",
+        "To change a car driving test for free you must give 10 full working days' notice"
       ],
       "expected_urls": [
         "https://www.gov.uk/change-driving-test"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g24",
@@ -311,7 +312,7 @@
       "expected_urls": [
         "https://www.gov.uk/tax-vehicle-without-v11-reminder"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g25",
@@ -328,7 +329,7 @@
         "https://www.gov.uk/vehicle-log-book",
         "https://www.gov.uk/vehicle-registration"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g26",
@@ -342,7 +343,7 @@
         "https://www.gov.uk/change-address-driving-licence",
         "https://www.gov.uk/change-address-v5c"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g27",
@@ -357,7 +358,7 @@
         "https://www.gov.uk/historic-vehicles",
         "https://www.gov.uk/vehicle-exempt-from-vehicle-tax"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g28",
@@ -372,7 +373,7 @@
         "https://www.gov.uk/book-theory-test",
         "https://www.gov.uk/driving-test-cost"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g29",
