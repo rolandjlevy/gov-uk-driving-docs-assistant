@@ -387,7 +387,7 @@
         "https://www.gov.uk/written-off-vehicle",
         "https://www.gov.uk/vehicle-tax-refund"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g30",
@@ -401,7 +401,7 @@
         "https://www.gov.uk/renew-driving-licence-at-70",
         "https://www.gov.uk/health-conditions-and-driving"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g31",
@@ -476,7 +476,7 @@
         "https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026",
         "https://www.gov.uk/change-driving-test"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g38",
@@ -488,7 +488,7 @@
       "expected_urls": [
         "https://www.gov.uk/guidance/changes-to-driving-test-booking-rules-in-2026"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g39",
@@ -515,7 +515,7 @@
       "expected_urls": [
         "https://www.gov.uk/vehicle-tax-direct-debit"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g41",
