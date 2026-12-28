@@ -12,7 +12,7 @@
       "expected_urls": [
         "https://www.gov.uk/change-address-driving-licence"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g02",
@@ -61,7 +61,7 @@
       "expected_urls": [
         "https://www.gov.uk/penalty-points-endorsements"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g06",
@@ -87,7 +87,7 @@
       "expected_urls": [
         "https://www.gov.uk/make-a-sorn"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g08",
@@ -100,7 +100,7 @@
       "expected_urls": [
         "https://www.gov.uk/vehicle-tax-refund"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g09",
@@ -127,7 +127,7 @@
       "expected_urls": [
         "https://www.gov.uk/check-mot-history"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g11",
@@ -153,7 +153,7 @@
         "https://www.gov.uk/sold-bought-vehicle"
       ],
       "must_not_say": ["If you do not have the log book, you should fill in, tear off or post part of the log book"],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g13",
@@ -166,7 +166,7 @@
       "expected_urls": [
         "https://www.gov.uk/change-address-v5c"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g14",
@@ -179,7 +179,7 @@
       "expected_urls": [
         "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g15",
@@ -192,18 +192,19 @@
       "expected_urls": [
         "https://www.gov.uk/speeding-penalties"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g16",
       "type": "single_page",
       "question": "How do I get my licence back after a driving ban?",
       "key_facts": [
-        "You must apply for a new licence to drive again",
+        "If you are disqualified for 56 days or more, you must apply for a new licence before driving again",
         "For drink or drug driving you can reapply before the disqualification ends, using the D27 form DVLA sends"
       ],
       "expected_urls": [
-        "https://www.gov.uk/reapply-licence-revoked"
+        "https://www.gov.uk/reapply-licence-revoked",
+        "https://www.gov.uk/driving-disqualifications"
       ],
       "checked_on": null
     },
@@ -218,7 +219,7 @@
       "expected_urls": [
         "https://www.gov.uk/diabetes-driving"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g18",
