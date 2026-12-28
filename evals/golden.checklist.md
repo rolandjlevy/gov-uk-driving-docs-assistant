@@ -245,6 +245,10 @@ For each fact: open the link, find the wording, tick the box. When every fact of
   - https://www.gov.uk/change-driving-test
   - closest line: "You must change your car driving test yourself. Your driving instructor is not allowed to change it for you."
 
+- [ ] **To change a car driving test for free you must give 10 full working days' notice**
+  - https://www.gov.uk/change-driving-test
+  - closest line: "To change your test for free, you’ll need to give: 10 full working days’ notice for car driving tests"
+
 
 ## g24 (single_page) How do I tax a car if I haven't received a tax reminder?
 
