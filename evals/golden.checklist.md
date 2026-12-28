@@ -156,9 +156,9 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 
 ## g16 (single_page) How do I get my licence back after a driving ban?
 
-- [ ] **You must apply for a new licence to drive again**
-  - https://www.gov.uk/reapply-licence-revoked
-  - closest line: "You must apply for a new licence to drive again if:"
+- [ ] **If you are disqualified for 56 days or more, you must apply for a new licence before driving again**
+  - https://www.gov.uk/driving-disqualifications
+  - closest line: "If you’re disqualified for 56 days or more you must apply for a new licence before driving again."
 
 - [ ] **For drink or drug driving you can reapply before the disqualification ends, using the D27 form DVLA sends**
   - https://www.gov.uk/reapply-licence-revoked
