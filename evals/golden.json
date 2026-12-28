@@ -523,13 +523,13 @@
       "question": "I've sold my car but I don't have the log book. How do I tell DVLA?",
       "key_facts": [
         "You must write to DVLA; you cannot use the online service without the log book",
-        "The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address"
+        "The letter must give your name and address, the registration number, make and model, exact sale date, and the name and address of the new keeper or motor trader"
       ],
       "expected_urls": [
         "https://www.gov.uk/sold-bought-vehicle"
       ],
       "must_not_say": ["Fill in or send the yellow section or any other part of the log book"],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g42",
@@ -544,7 +544,7 @@
       "must_not_say": [
         "The remaining vehicle tax passes to the buyer"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g43",
@@ -559,7 +559,7 @@
       "must_not_say": [
         "It counts as two changes"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g44",
@@ -574,7 +574,7 @@
       "must_not_say": [
         "It uses up one of your changes"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g45",
@@ -589,7 +589,7 @@
       "must_not_say": [
         "A new car needs its first MOT after one year"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g46",
