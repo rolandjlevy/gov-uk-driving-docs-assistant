@@ -68,7 +68,7 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 
 ## g08 (single_page) Can I get a refund on my vehicle tax if I sell my car?
 
-- [ ] **You cancel vehicle tax by telling DVLA you no longer have the vehicle (for example sold, scrapped or off the road); there is no other way**
+- [ ] **You cancel vehicle tax by telling DVLA you no longer have the vehicle (for example sold, scrapped or off the road)**
   - https://www.gov.uk/vehicle-tax-refund
   - closest line: "Cancel your vehicle tax by telling DVLA you no longer have the vehicle or it’s off the road. You get a refund for any full months of remaining tax."
 
@@ -293,6 +293,10 @@ For each fact: open the link, find the wording, tick the box. When every fact of
   - https://www.gov.uk/historic-vehicles
   - closest line: "If your vehicle was built before 1 January 1986, you can stop paying vehicle tax from 1 April 2026."
 
+- [ ] **You must apply for the vehicle tax exemption; it is not automatic**
+  - https://www.gov.uk/historic-vehicles
+  - closest line: "You must apply for a vehicle tax exemption to stop paying vehicle tax. This is sometimes called putting a vehicle into the ‘historic tax class’."
+
 
 ## g28 (multi_page) I'm 17 and want to learn to drive. What licence and tests do I need, and what do they cost?
 
@@ -303,11 +307,6 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 - [ ] **You must pass a theory test (£23) and a driving test (£62 weekdays)**
   - https://www.gov.uk/driving-test-cost
   - closest line: "A theory test costs £23 for cars, and the driving test costs £62. The full costs for lorries, buses, motorcycles and other vehicles are shown in the tables."
-
-- [ ] **You can usually start driving a car at 17**
-  - https://www.gov.uk/apply-first-provisional-driving-licence
-  - closest line: "Get your first provisional driving licence for a car, motorbike, moped or other vehicle from DVLA online. To apply you must:"
-
 
 ## g29 (multi_page) My car has been written off. What do I tell DVLA and what happens to my vehicle tax?
 
