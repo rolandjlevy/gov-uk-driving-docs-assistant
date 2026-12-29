@@ -16,7 +16,7 @@ a { color:var(--teal); } a:hover { color:var(--teal-dark); }
 /* Header, banner, footer */
 .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 1rem; padding:0 48px; background:var(--surface); border-bottom:1px solid var(--line); }
 .top .brand { display:inline-flex; align-items:center; gap:12px; padding:.75rem 0; color:var(--ink); font-weight:700; font-size:17px; text-decoration:none; }
-.logo { width:32px; height:32px; border-radius:8px; background:var(--teal); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; }
+.logo { width:36px; height:36px; flex:none; display:block; }
 .top nav { display:flex; flex-wrap:wrap; gap:0 1.4rem; }
 .top nav a { display:inline-block; padding:.85rem .1rem .7rem; font-size:15px; font-weight:500; color:var(--nav); text-decoration:none; border-bottom:2px solid transparent; min-height:44px; }
 .top nav a:hover { color:var(--ink); }

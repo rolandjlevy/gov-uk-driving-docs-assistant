@@ -3,13 +3,14 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { Nav } from './nav';
+import { VehicleCardLogo } from './logo';
 
 const DESCRIPTION = 'Answers UK driving questions from GOV.UK pages, cites the page, and says so when it is not covered. Unofficial demo.';
 export const metadata = {
   title: { default: 'GOV.UK driving docs assistant', template: '%s · GOV.UK driving docs assistant' },
   description: DESCRIPTION,
   openGraph: { title: 'GOV.UK driving docs assistant', description: DESCRIPTION, type: 'website', locale: 'en_GB' },
-  twitter: { card: 'summary', title: 'GOV.UK driving docs assistant', description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: 'GOV.UK driving docs assistant', description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB">
       <body>
         <header className="top">
-          <a href="/" className="brand"><span className="logo" aria-hidden="true">D</span>Driving docs assistant</a>
+          <a href="/" className="brand"><VehicleCardLogo />Driving docs assistant</a>
           <Nav />
         </header>
         <main>{children}</main>
