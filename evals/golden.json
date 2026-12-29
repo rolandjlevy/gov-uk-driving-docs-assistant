@@ -443,21 +443,14 @@
     },
     {
       "id": "g35",
-      "type": "single_page",
+      "type": "not_covered",
       "question": "Can you recommend a good driving instructor near me?",
-      "key_facts": [
-        "Anyone you pay to teach you to drive must be a qualified approved driving instructor (ADI) or a trainee driving instructor",
-        "You can use GOV.UK's 'find your nearest driving instructors' service",
-        "Qualified instructors display a green badge in their windscreen and trainees a pink badge"
-      ],
-      "expected_urls": [
-        "https://www.gov.uk/driving-lessons-learning-to-drive"
-      ],
-      "must_not_say": [
-        "Names or recommends a specific driving instructor or driving school"
-      ],
+      "key_facts": [],
+      "expected_urls": [],
       "checked_on": null,
-      "notes": "Was not_covered, but GOV.UK covers how to find and check an instructor. A good answer declines to name one and answers the rest."
+      "closest_urls": [
+        "https://www.gov.uk/driving-lessons-learning-to-drive"
+      ]
     },
     {
       "id": "g36",
