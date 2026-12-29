@@ -3,7 +3,6 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { Nav } from './nav';
-import { VehicleCardLogo } from './logo';
 
 const DESCRIPTION = 'Answers UK driving questions from GOV.UK pages, cites the page, and says so when it is not covered. Unofficial demo.';
 export const metadata = {
@@ -18,7 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB">
       <body>
         <header className="top">
-          <a href="/" className="brand"><VehicleCardLogo />Driving docs assistant</a>
+          <a href="/" className="brand"><img src="/logo.png" alt="" width={36} height={36} className="logo" />Driving docs assistant</a>
           <Nav />
         </header>
         <main>{children}</main>
