@@ -6,11 +6,10 @@ type Source = { url: string; title: string };
 type Reply = { status: 'answered' | 'not_covered'; answer: string; sources: Source[] } | { error: string };
 
 const EXAMPLES = [
-  'How much is the vehicle tax for a petrol car?',
-  'Do I need to tell DVLA when I sell my car?',
-  'How many theory test questions are there?',
-  'Can I drive in France on a UK licence?',
-  'Which MOT garage is cheapest near Leicester?',
+  'When does my MOT run out?',
+  'How long do points stay on my licence?',
+  'How do I tax a car I just bought?',
+  'Which car insurer is cheapest for me?',
 ];
 const MAX_CHARS = 500;
 const MIN_CHARS = 3;
@@ -27,9 +26,8 @@ function ExternalLink({ source, children }: { source: Source; children: React.Re
   return <a href={source.url} target="_blank" rel="noreferrer">{children}<span className="sr"> (opens in a new tab)</span></a>;
 }
 
-function Answer({ text, sources }: { text: string; sources: Source[] }) {
+function Answer({ text }: { text: string }) {
   const blocks = parseAnswer(text);
-  const first = sources[0] && <p className="src">Source: <ExternalLink source={sources[0]}>{shortUrl(sources[0].title)}</ExternalLink></p>;
   return (
     <>
       {blocks.map((b, i) => (
@@ -37,10 +35,8 @@ function Answer({ text, sources }: { text: string; sources: Source[] }) {
           {b.type === 'p' && <p><Inline text={b.text} /></p>}
           {b.type === 'ul' && <ul>{b.items.map((t, j) => <li key={j}><Inline text={t} /></li>)}</ul>}
           {b.type === 'ol' && <ol>{b.items.map((t, j) => <li key={j}><Inline text={t} /></li>)}</ol>}
-          {i === 0 && first}
         </Fragment>
       ))}
-      {blocks.length === 0 && first}
     </>
   );
 }
@@ -107,7 +103,7 @@ export default function Home() {
           {reply && 'status' in reply && reply.status === 'answered' && (
             <article className="card">
               <h2 className="pill" ref={heading} tabIndex={-1}>Answered</h2>
-              <Answer text={reply.answer} sources={reply.sources} />
+              <Answer text={reply.answer} />
               {reply.sources.length > 0 && (
                 <div className="sources">
                   <h3>Sources</h3>
@@ -123,7 +119,7 @@ export default function Home() {
               <h2 className="pill" ref={heading} tabIndex={-1}>Not covered</h2>
               {asked && <p className="asked">{asked}</p>}
               <p><strong>Not covered by the GOV.UK pages I can search.</strong></p>
-              <Answer text={reply.answer} sources={reply.sources} />
+              <Answer text={reply.answer} />
             </article>
           )}
         </section>

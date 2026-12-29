@@ -105,3 +105,5 @@ details { margin:.6rem 0; } summary { cursor:pointer; padding:.3rem 0; }
   .card { padding:20px; font-size:17px; }
   aside { max-width:none; }
 }
+
+.help:empty, .status:empty { min-height:0; margin:0; }
