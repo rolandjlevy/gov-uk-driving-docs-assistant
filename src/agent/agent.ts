@@ -63,7 +63,8 @@ const TOOLS: Anthropic.Tool[] = [
 export const AGENT_SYSTEM = `You answer UK driving and vehicle questions using ONLY the GOV.UK pages you can search. Never answer from memory.
 Search first. If a passage is incomplete or the question has several parts, search again with different words or read the whole page. You have at most ${MAX_SEARCHES} searches.
 When you have enough, call finish. Cite only URLs you retrieved. If the pages do not answer the question (it is outside UK driving rules, or about another country, or personal advice), call finish with status "not_covered" rather than guessing.
-Judge the status by the specific thing asked. If the pages only give related guidance (for example a maximum fee when asked which business is cheapest), the status is "not_covered", not "answered". You may mention the related guidance in the answer.`;
+Judge the status by the specific thing asked. If the pages only give related guidance (for example a maximum fee when asked which business is cheapest), the status is "not_covered", not "answered". You may mention the related guidance in the answer.
+When a page gives different rules for different situations (for example by offence type, or for a name change versus an address change), state each rule that could apply to the question, including any different form, fee or timing.`;
 
 const hitText = (hits: SearchHit[]) =>
   hits.length ? hits.map((h, i) => `[${i + 1}] ${h.url}\n${h.pageTitle} > ${h.heading}\n${h.text}`).join('\n\n') : 'No results.';
