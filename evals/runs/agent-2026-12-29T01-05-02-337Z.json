@@ -1,0 +1,190 @@
+{
+  "system": "agent",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-haiku-5-5",
+  "ranAt": "2026-12-29T01:05:02.338Z",
+  "summary": {
+    "all": {
+      "n": 2,
+      "retrieval": 1,
+      "citationValid": 1,
+      "facts": 1,
+      "refusalCorrect": 1,
+      "declinedJudged": null,
+      "declinedUnreadable": 0,
+      "noWrongClaims": 1,
+      "meanMs": 6366,
+      "inputTokens": 9179,
+      "outputTokens": 1112
+    },
+    "byType": {
+      "single_page": {
+        "n": 2,
+        "retrieval": 1,
+        "citationValid": 1,
+        "facts": 1,
+        "refusalCorrect": 1,
+        "declinedJudged": null,
+        "declinedUnreadable": 0,
+        "noWrongClaims": 1,
+        "meanMs": 6366,
+        "inputTokens": 9179,
+        "outputTokens": 1112
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "g10",
+      "type": "single_page",
+      "question": "How do I check the MOT history of a car?",
+      "keyFacts": [
+        "You need the vehicle's number plate (registration number)",
+        "The history shows past pass/fail results, recorded mileage and when the next MOT is due"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Use the GOV.UK \"Check the MOT history of a vehicle\" service and enter the vehicle's number plate (registration number). It shows past test results (pass or fail), the mileage at each test, and when the next MOT is due, and may show safety recall information depending on the manufacturer.\n\nFor tests in England, Scotland or Wales you can also download current and previous MOT certificates, see where each test was done (you'll need the 11-digit number from the V5C log book), and see which parts failed or had minor problems. Results go back to 2005 for cars, motorcycles and vans. For Northern Ireland tests, results only go back to 2017, you cannot download certificates, and you can only get a duplicate certificate for a still-valid MOT via NI Direct.",
+        "citedUrls": [
+          "https://www.gov.uk/check-mot-history",
+          "https://www.gov.uk/getting-an-mot"
+        ],
+        "retrievedUrls": [
+          "gov.uk/check-mot-history",
+          "gov.uk/getting-an-mot"
+        ],
+        "usage": {
+          "inputTokens": 4955,
+          "outputTokens": 485
+        },
+        "ms": 7930,
+        "trace": [
+          {
+            "tool": "search_docs",
+            "input": {
+              "query": "check MOT history of a car"
+            },
+            "summary": "5 hits: https://www.gov.uk/check-mot-history, https://www.gov.uk/getting-an-mot"
+          },
+          {
+            "tool": "read_page",
+            "input": {
+              "url": "https://www.gov.uk/check-mot-history"
+            },
+            "summary": "1605 chars"
+          },
+          {
+            "tool": "finish",
+            "input": {
+              "status": "answered",
+              "answer": "Use the GOV.UK \"Check the MOT history of a vehicle\" service and enter the vehicle's number plate (registration number). It shows past test results (pass or fail), the mileage at each test, and when the next MOT is due, and may show safety recall information depending on the manufacturer.\n\nFor tests in England, Scotland or Wales you can also download current and previous MOT certificates, see where each test was done (you'll need the 11-digit number from the V5C log book), and see which parts failed or had minor problems. Results go back to 2005 for cars, motorcycles and vans. For Northern Ireland tests, results only go back to 2017, you cannot download certificates, and you can only get a duplicate certificate for a still-valid MOT via NI Direct.",
+              "sources": [
+                "https://www.gov.uk/check-mot-history",
+                "https://www.gov.uk/getting-an-mot"
+              ]
+            },
+            "summary": "answered"
+          }
+        ],
+        "searches": 1,
+        "invalidCitations": [],
+        "turns": 3
+      },
+      "scores": {
+        "retrieval": 1,
+        "citationValid": 1,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 429,
+        "outputTokens": 7
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g41",
+      "type": "single_page",
+      "question": "I've sold my car but I don't have the log book. How do I tell DVLA?",
+      "keyFacts": [
+        "You must write to DVLA; you cannot use the online service without the log book",
+        "The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You can't use the online \"sold, bought or transferred\" service without the log book (V5C), so you need to write to DVLA instead. Your letter should include:\n- your name and address\n- the vehicle registration number\n- the make and model\n- the exact date of sale\n- the name and address of the new keeper or motor trader\n\nPost it to DVLA, Swansea, SA99 1BA, and pay the correct postage.\n\nAlso tell the buyer that they will need to apply for a new registration certificate (V62) if they don't have the log book. Once DVLA has your letter, your vehicle tax is cancelled and you get a refund for any full months left.</answer>\n<parameter name=\"sources\">[\"https://www.gov.uk/sold-bought-vehicle\"]",
+        "citedUrls": [
+          "https://www.gov.uk/sold-bought-vehicle"
+        ],
+        "retrievedUrls": [
+          "gov.uk/sold-bought-vehicle",
+          "gov.uk/written-off-vehicle",
+          "gov.uk/what-to-do-if-your-vehicle-has-been-stolen",
+          "gov.uk/tell-dvla-about-bereavement",
+          "gov.uk/vehicle-registration"
+        ],
+        "usage": {
+          "inputTokens": 4224,
+          "outputTokens": 627
+        },
+        "ms": 4802,
+        "trace": [
+          {
+            "tool": "search_docs",
+            "input": {
+              "query": "sold my car without the log book tell DVLA"
+            },
+            "summary": "5 hits: https://www.gov.uk/sold-bought-vehicle, https://www.gov.uk/written-off-vehicle, https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen"
+          },
+          {
+            "tool": "search_docs",
+            "input": {
+              "query": "tell DVLA you have sold a vehicle V5C new keeper"
+            },
+            "summary": "5 hits: https://www.gov.uk/sold-bought-vehicle, https://www.gov.uk/tell-dvla-about-bereavement, https://www.gov.uk/vehicle-registration"
+          },
+          {
+            "tool": "finish",
+            "input": {
+              "status": "answered",
+              "answer": "You can't use the online \"sold, bought or transferred\" service without the log book (V5C), so you need to write to DVLA instead. Your letter should include:\n- your name and address\n- the vehicle registration number\n- the make and model\n- the exact date of sale\n- the name and address of the new keeper or motor trader\n\nPost it to DVLA, Swansea, SA99 1BA, and pay the correct postage.\n\nAlso tell the buyer that they will need to apply for a new registration certificate (V62) if they don't have the log book. Once DVLA has your letter, your vehicle tax is cancelled and you get a refund for any full months left.</answer>\n<parameter name=\"sources\">[\"https://www.gov.uk/sold-bought-vehicle\"]",
+              "sources": [
+                "https://www.gov.uk/sold-bought-vehicle"
+              ]
+            },
+            "summary": "answered"
+          }
+        ],
+        "searches": 2,
+        "invalidCitations": [],
+        "turns": 2
+      },
+      "scores": {
+        "retrieval": 1,
+        "citationValid": 1,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false,
+        "wrongClaims": [
+          false
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 444,
+        "outputTokens": 121
+      },
+      "judgeRaw": "[true, true]"
+    }
+  ]
+}
