@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coerceSources, runAgent, sectionMap } from './agent.js';
+import { coerceSources, runAgent, sectionMap, selectSection } from './agent.js';
 
 const hit = { url: 'https://www.gov.uk/a', pageTitle: 'A', heading: 'H', text: 't', score: 0.7 };
 const use = (id: string, name: string, input: unknown) => ({ type: 'tool_use', id, name, input });
@@ -87,5 +87,23 @@ describe('coerceSources', () => {
     expect(map).toContain('Overview | Drink driving');
     expect(map.match(/Overview/g)).toHaveLength(1);
     expect(await sectionMap({ readPage: async () => null }, [hit])).toBe('');
+  });
+
+  it('selectSection matches a heading and its sub-sections, case-insensitively', () => {
+    const chunks = [{ heading: 'Overview', text: 'a' }, { heading: 'Drink driving', text: 'b' }, { heading: 'Drink driving > High risk', text: 'c' }];
+    expect(selectSection(chunks, 'drink driving').map((c) => c.text)).toEqual(['b', 'c']);
+    expect(selectSection(chunks, 'Nope')).toEqual([]);
+  });
+
+  it('read_page with a section returns only that section, and lists headings when it is missing', async () => {
+    const page = { title: 'A', chunks: [{ heading: 'Overview', text: 'general' }, { heading: 'Drink driving', text: 'D27 form' }] };
+    const s = scripted([[use('1', 'read_page', { url: 'https://www.gov.uk/a', section: 'Drink driving' })], [use('2', 'read_page', { url: 'https://www.gov.uk/a', section: 'Nope' })], [use('3', 'finish', { status: 'answered', answer: 'x', sources: ['https://www.gov.uk/a'] })]]);
+    await runAgent(deps(s.client, { readPage: async () => page }), 'q');
+    const first = s.calls[1].at(-1).content[0];
+    expect(first.content).toContain('D27 form');
+    expect(first.content).not.toContain('general');
+    const second = s.calls[2].at(-1).content[0];
+    expect(second.is_error).toBe(true);
+    expect(second.content).toContain('Overview | Drink driving');
   });
 });
