@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
   const lim = await checkLimits(ip, defaultCounter(), cfg);
   if (!lim.ok) {
-    const msg = lim.reason === 'daily' ? 'The demo has reached its daily question limit. Try again tomorrow.' : 'You have asked a lot of questions this hour. Try again later.';
+    const msg = lim.reason === 'daily' ? 'The demo has reached its daily question limit. Try again tomorrow (it resets at midnight UTC).' : 'You have asked a lot of questions this hour. Try again later.';
     return Response.json({ error: msg }, { status: 429, headers: { 'Retry-After': String(lim.retryAfterSeconds) } });
   }
 
@@ -36,6 +36,6 @@ export async function POST(req: Request) {
     return Response.json({ status: r.status, answer: r.answer, sources: urls.map((url) => ({ url: /^https?:\/\//i.test(url) ? url : 'https://www.' + url, title: titles[url] ?? url })) });
   } catch (err) {
     console.error('ask failed', err);
-    return Response.json({ error: 'Something went wrong answering that. Try again.' }, { status: 500 });
+    return Response.json({ error: 'Something went wrong answering that. Try again, or rephrase the question.' }, { status: 500 });
   }
 }
