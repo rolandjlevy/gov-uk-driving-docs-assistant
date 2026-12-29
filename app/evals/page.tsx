@@ -46,6 +46,12 @@ export default function Evals() {
 
       <h2>Three systems, {total} questions</h2>
       <p className="headline"><strong>Key facts stated: agent {pct(get('agent', head)?.all?.facts)}, one search {pct(get('one-search', head)?.all?.facts)}, no search {pct(get('model-alone', head)?.all?.facts)}.</strong> The sections below show how that was measured and where it falls short.</p>
+      <div className="cards" aria-label="Agent scores">
+        {([['Found the right page', 'retrieval', 'Retrieval'], ['Cited a page it retrieved', 'citationValid', 'Citation'], ['Stated the key facts', 'facts', 'Answer'], ['Declined when it should', 'declinedJudged', 'Refusal']] as const).map(([label, key, tag]) => (
+          <div className="stat" key={key}><span className="k">{label}</span><span className="n">{pct(get('agent', head)?.all?.[key])}</span><span className="s">{tag}, agent, out of 1</span></div>
+        ))}
+      </div>
+      <p className="cards-note">Scores for the agent, judged by {head}. The table compares it with two simpler systems.</p>
       <div className="tw"><table>
         <thead><tr><th scope="col"><span className="sr">Measure</span></th>{SYS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
         <tbody>

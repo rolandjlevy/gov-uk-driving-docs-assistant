@@ -6,31 +6,27 @@ type Source = { url: string; title: string };
 type Reply = { status: 'answered' | 'not_covered'; answer: string; sources: Source[] } | { error: string };
 
 const EXAMPLES = [
-  'How much is the vehicle tax for a petrol car?',
-  'Do I need to tell DVLA when I sell my car?',
-  'How many theory test questions are there?',
-  'Can I drive in France on a UK licence?',
-  'Which MOT garage is cheapest near Leicester?',
+  'When does my MOT run out?',
+  'How long do points stay on my licence?',
+  'How do I tax a car I just bought?',
+  'Which car insurer is cheapest for me?',
 ];
 const MAX_CHARS = 500;
 const MIN_CHARS = 3;
 const SLOW_AFTER_MS = 5000;
+const COUNT_FROM = 400;
 
-const shortUrl = (s: string) => s.replace(/^https?:\/\/(www\.)?/, '');
+const shortUrl = (s: string) => s.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 function Inline({ text }: { text: string }) {
   return <>{parseInline(text).map((p, i) => (p.bold ? <strong key={i}>{p.text}</strong> : <Fragment key={i}>{p.text}</Fragment>))}</>;
 }
 
-function SourceLine({ source }: { source: Source }) {
-  return (
-    <p className="src">
-      Source: <a href={source.url} target="_blank" rel="noreferrer">{shortUrl(source.title)}<span className="sr"> (opens in a new tab)</span></a>
-    </p>
-  );
+function ExternalLink({ source, children }: { source: Source; children: React.ReactNode }) {
+  return <a href={source.url} target="_blank" rel="noreferrer">{children}<span className="sr"> (opens in a new tab)</span></a>;
 }
 
-function Answer({ text, sources }: { text: string; sources: Source[] }) {
+function Answer({ text }: { text: string }) {
   const blocks = parseAnswer(text);
   return (
     <>
@@ -39,20 +35,19 @@ function Answer({ text, sources }: { text: string; sources: Source[] }) {
           {b.type === 'p' && <p><Inline text={b.text} /></p>}
           {b.type === 'ul' && <ul>{b.items.map((t, j) => <li key={j}><Inline text={t} /></li>)}</ul>}
           {b.type === 'ol' && <ol>{b.items.map((t, j) => <li key={j}><Inline text={t} /></li>)}</ol>}
-          {i === 0 && sources.length > 0 && <SourceLine source={sources[0]} />}
         </Fragment>
       ))}
-      {blocks.length === 0 && sources.length > 0 && <SourceLine source={sources[0]} />}
     </>
   );
 }
 
 export default function Home() {
   const [q, setQ] = useState('');
+  const [asked, setAsked] = useState('');
   const [busy, setBusy] = useState(false);
   const [slow, setSlow] = useState(false);
   const [reply, setReply] = useState<Reply | null>(null);
-  const box = useRef<HTMLTextAreaElement>(null);
+  const box = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
   // After a few seconds, say it is still working (a question can take up to a minute).
@@ -67,7 +62,7 @@ export default function Home() {
 
   async function ask(text: string) {
     if (busy) return;
-    setBusy(true); setReply(null);
+    setBusy(true); setReply(null); setAsked(text.trim());
     try {
       const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text }) });
       setReply(await res.json());
@@ -77,42 +72,69 @@ export default function Home() {
 
   const tooShort = q.trim().length < MIN_CHARS;
   const status = busy ? (slow ? 'Still working. Complex questions can take up to a minute.' : 'Searching GOV.UK…') : '';
+  const hint = tooShort ? `Type at least ${MIN_CHARS} characters.` : q.length >= COUNT_FROM ? `${q.length}/${MAX_CHARS} characters` : '';
 
   return (
     <>
-      <h1>Ask about UK driving</h1>
-      <p className="muted">Answers come only from GOV.UK driving and vehicle pages, with the page cited. If the pages do not cover it, it says so.</p>
-      <p className="muted">Unofficial demo, not GOV.UK. I built it to show how an AI agent is built and measured: <a href="/evals">see the Evals</a>.</p>
-      <form onSubmit={(e) => { e.preventDefault(); ask(q); }}>
-        <label htmlFor="q">Your question</label>
-        <textarea id="q" ref={box} value={q} maxLength={MAX_CHARS} aria-describedby="q-help" onChange={(e) => setQ(e.target.value)} />
-        <p id="q-help" className="muted help">
-          <span>{tooShort ? `Type at least ${MIN_CHARS} characters.` : ''}</span>
-          <span>{q.length}/{MAX_CHARS}</span>
-        </p>
-        <button className="ask" disabled={busy || tooShort} aria-busy={busy}>
-          {busy ? 'Searching GOV.UK…' : 'Ask'}
-          {busy && <span className="spinner" aria-hidden="true" />}
-        </button>
-        <p role="status" className="muted status">{status}</p>
-      </form>
-      <p className="muted try">Or start from an example:</p>
-      <div className="chips">{EXAMPLES.map((e) => <button key={e} type="button" disabled={busy} onClick={() => { setQ(e); box.current?.focus(); }}>{e}</button>)}</div>
-      {reply && 'error' in reply && (
-        <div className="card err">
-          <h2 ref={heading} tabIndex={-1}>That didn’t work</h2>
-          <p>{reply.error}</p>
-        </div>
-      )}
-      {reply && 'status' in reply && (
-        <div className={'card' + (reply.status === 'not_covered' ? ' nc' : '')}>
-          <h2 ref={heading} tabIndex={-1}>{reply.status === 'not_covered' ? 'Not covered by the GOV.UK pages I can search' : 'Answer'}</h2>
-          <Answer text={reply.answer} sources={reply.sources} />
-          {reply.sources.length > 1 && (
-            <div className="sources"><strong>All sources</strong><ul>{reply.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{shortUrl(s.title)}<span className="sr"> (opens in a new tab)</span></a></li>)}</ul></div>
+      <div className="cols">
+        <section className="col-main">
+          <h1>Ask about driving and vehicles</h1>
+          <p className="lede">Licences, MOT, tax, penalty points. Every answer cites the GOV.UK page it came from, or says plainly that it can’t help.</p>
+          <form className="ask-form" onSubmit={(e) => { e.preventDefault(); if (!tooShort) ask(q); }}>
+            <label htmlFor="q" className="sr">Your question</label>
+            <input id="q" ref={box} type="text" value={q} maxLength={MAX_CHARS} autoComplete="off" enterKeyHint="send" placeholder="e.g. How do I renew my driving licence?" aria-describedby="q-help" onChange={(e) => setQ(e.target.value)} />
+            <button className="ask" disabled={busy || tooShort} aria-busy={busy}>
+              {busy ? 'Searching…' : 'Ask'}
+              {busy && <span className="spinner" aria-hidden="true" />}
+            </button>
+          </form>
+          <p id="q-help" className="help">{hint}</p>
+          <p role="status" className="status">{status}</p>
+          <p className="unofficial">Unofficial demo. Not affiliated with GOV.UK or the DVLA.</p>
+          <div className="chips" role="group" aria-label="Example questions">
+            <span className="try">Try:</span>
+            {EXAMPLES.map((e) => <button key={e} type="button" disabled={busy} onClick={() => { setQ(e); box.current?.focus(); }}>{e}</button>)}
+          </div>
+          {reply && 'error' in reply && (
+            <article className="card err">
+              <h2 className="pill" ref={heading} tabIndex={-1}>Problem</h2>
+              <p>{reply.error}</p>
+            </article>
           )}
-        </div>
-      )}
+          {reply && 'status' in reply && reply.status === 'answered' && (
+            <article className="card">
+              <h2 className="pill" ref={heading} tabIndex={-1}>Answered</h2>
+              <Answer text={reply.answer} />
+              {reply.sources.length > 0 && (
+                <div className="sources">
+                  <h3>Sources</h3>
+                  <ol>{reply.sources.map((s) => (
+                    <li key={s.url}><ExternalLink source={s}><span className="t">{shortUrl(s.title)}</span><span className="u">{shortUrl(s.url)}</span></ExternalLink></li>
+                  ))}</ol>
+                </div>
+              )}
+              <p className="check">Check the linked page before you rely on this.</p>
+            </article>
+          )}
+          {reply && 'status' in reply && reply.status === 'not_covered' && (
+            <article className="card nc">
+              <h2 className="pill" ref={heading} tabIndex={-1}>Not covered</h2>
+              {asked && <p className="asked">{asked}</p>}
+              <p><strong>Not covered by the GOV.UK pages I can search.</strong></p>
+              <Answer text={reply.answer} />
+            </article>
+          )}
+        </section>
+        <aside id="how" aria-labelledby="how-h">
+          <div className="dark">
+            <h2 id="how-h" className="label">How it works</h2>
+            <div className="step"><span className="mono">1 · search_docs</span><p>Looks up passages in 70 GOV.UK driving and vehicle pages.</p></div>
+            <div className="step"><span className="mono">2 · read_page</span><p>Opens a whole page when a passage isn’t enough to be sure.</p></div>
+            <div className="step"><span className="mono">3 · answer</span><p>Replies with the facts and the pages used, or says it isn’t covered. Code rejects any cited page the agent did not retrieve.</p></div>
+          </div>
+          <p className="aside-note">It is scored on a fixed set of questions, including ones it should refuse. <a href="/evals">See how it scores</a>.</p>
+        </aside>
+      </div>
       <section id="about" className="about">
         <h2>About this project</h2>
         <p>I built this to show how to build an AI agent and measure whether it works. It searches 70 GOV.UK driving and vehicle pages, can read a full page when needed, and cites what it used.</p>
