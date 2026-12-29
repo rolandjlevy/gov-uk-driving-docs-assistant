@@ -9,7 +9,7 @@ export const metadata = {
   title: { default: 'GOV.UK driving docs assistant', template: '%s · GOV.UK driving docs assistant' },
   description: DESCRIPTION,
   openGraph: { title: 'GOV.UK driving docs assistant', description: DESCRIPTION, type: 'website', locale: 'en_GB' },
-  twitter: { card: 'summary', title: 'GOV.UK driving docs assistant', description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: 'GOV.UK driving docs assistant', description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB">
       <body>
         <header className="top">
-          <a href="/" className="brand"><span className="logo" aria-hidden="true">D</span>Driving docs assistant</a>
+          <a href="/" className="brand"><img src="/logo.png" alt="" width={36} height={36} className="logo" />Driving docs assistant</a>
           <Nav />
         </header>
         <main>{children}</main>
