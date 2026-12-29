@@ -68,6 +68,18 @@ Judge the status by the specific thing asked. If the pages only give related gui
 const hitText = (hits: SearchHit[]) =>
   hits.length ? hits.map((h, i) => `[${i + 1}] ${h.url}\n${h.pageTitle} > ${h.heading}\n${h.text}`).join('\n\n') : 'No results.';
 
+/** For each page in the hits, list its section headings, so the model can see sections (e.g. a special case) that search missed. */
+export async function sectionMap(deps: Pick<AgentDeps, 'readPage'>, hits: SearchHit[]): Promise<string> {
+  const urls = [...new Set(hits.map((h) => h.url))];
+  const lines: string[] = [];
+  for (const url of urls) {
+    const page = await deps.readPage(url).catch(() => null);
+    const headings = [...new Set(page?.chunks.map((c) => c.heading).filter(Boolean) ?? [])];
+    if (headings.length > 1) lines.push(`${url}: ${headings.join(' | ')}`);
+  }
+  return lines.length ? `\n\nSections on these pages (use read_page if one may apply to the question):\n${lines.join('\n')}` : '';
+}
+
 export async function runAgent(deps: AgentDeps, question: string): Promise<AgentResult> {
   const t0 = Date.now();
   const messages: Anthropic.MessageParam[] = [{ role: 'user', content: question }];
@@ -102,7 +114,7 @@ export async function runAgent(deps: AgentDeps, question: string): Promise<Agent
             searches++;
             const hits = await deps.search(String(input.query ?? ''), 5);
             hits.forEach((h) => seen.add(normaliseUrl(h.url)));
-            content = hitText(hits);
+            content = hitText(hits) + (await sectionMap(deps, hits));
             trace.push({ tool: 'search_docs', input, summary: `${hits.length} hits: ${[...new Set(hits.map((h) => h.url))].join(', ')}` });
           }
         } else if (c.name === 'read_page') {
