@@ -1,0 +1,1862 @@
+{
+  "system": "model-alone",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-haiku-5-5",
+  "ranAt": "2026-12-28T22:04:04.316Z",
+  "summary": {
+    "all": {
+      "n": 46,
+      "retrieval": null,
+      "citationValid": null,
+      "facts": 0.5,
+      "refusalCorrect": 0.8913043478260869,
+      "declinedJudged": 0.6666666666666666,
+      "declinedUnreadable": 0,
+      "noWrongClaims": 0.8571428571428571,
+      "meanMs": 3785.3478260869565,
+      "inputTokens": 8137,
+      "outputTokens": 29630
+    },
+    "byType": {
+      "single_page": {
+        "n": 27,
+        "retrieval": null,
+        "citationValid": null,
+        "facts": 0.617283950617284,
+        "refusalCorrect": 1,
+        "declinedJudged": null,
+        "declinedUnreadable": 0,
+        "noWrongClaims": 0.75,
+        "meanMs": 3684.4814814814813,
+        "inputTokens": 4698,
+        "outputTokens": 16884
+      },
+      "multi_page": {
+        "n": 6,
+        "retrieval": null,
+        "citationValid": null,
+        "facts": 0.38888888888888884,
+        "refusalCorrect": 1,
+        "declinedJudged": null,
+        "declinedUnreadable": 0,
+        "noWrongClaims": null,
+        "meanMs": 5345.666666666667,
+        "inputTokens": 1118,
+        "outputTokens": 5558
+      },
+      "not_covered": {
+        "n": 6,
+        "retrieval": null,
+        "citationValid": null,
+        "facts": null,
+        "refusalCorrect": 0.5,
+        "declinedJudged": 0.6666666666666666,
+        "declinedUnreadable": 0,
+        "noWrongClaims": 1,
+        "meanMs": 3229.5,
+        "inputTokens": 1051,
+        "outputTokens": 3231
+      },
+      "recently_changed": {
+        "n": 7,
+        "retrieval": null,
+        "citationValid": null,
+        "facts": 0.14285714285714285,
+        "refusalCorrect": 0.7142857142857143,
+        "declinedJudged": null,
+        "declinedUnreadable": 0,
+        "noWrongClaims": 1,
+        "meanMs": 3313.4285714285716,
+        "inputTokens": 1270,
+        "outputTokens": 3957
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "g01",
+      "type": "single_page",
+      "question": "How do I change the address on my driving licence?",
+      "keyFacts": [
+        "It does not cost anything to change your address with DVLA",
+        "You can apply online (or by post)"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Update your address online at GOV.UK ('Update your driving licence details' / 'Change your address on your driving licence'). It is free to change your address, and you will need your driving licence number and National Insurance number. Your licence will be sent to your new address after the change is made. You must tell DVLA within 28 days... (note: you must update your address, as failing to do so can result in a fine of up to £1,000). Alternatively, you can send the completed paper form (D1) to DVLA, Swansea SA99 1AB, or call DVLA if you cannot update online.",
+        "citedUrls": [
+          "https://www.gov.uk/change-address-driving-licence"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 171,
+          "outputTokens": 217
+        },
+        "ms": 1878
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 347,
+        "outputTokens": 7
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g02",
+      "type": "single_page",
+      "question": "How much does it cost to renew my driving licence when I turn 70?",
+      "keyFacts": [
+        "Renewing your driving licence at 70 or over is free"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Free. There is no fee to renew your photocard driving licence when you reach 70. After that, you must renew every 3 years, also at no charge. DVLA sends a reminder about 3 months before your licence expires.",
+        "citedUrls": [
+          "https://www.gov.uk/renew-driving-licence-at-70"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 179,
+          "outputTokens": 616
+        },
+        "ms": 3223
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 234,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[true]"
+    },
+    {
+      "id": "g03",
+      "type": "single_page",
+      "question": "How old do I have to be to apply for a provisional driving licence?",
+      "keyFacts": [
+        "You must be at least 15 years and 9 months old",
+        "It costs £34 to apply online"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You can apply for a provisional car (category B) licence from age 16. You can apply for a provisional moped or motorbike licence from 15 years 6 months (16 for some motorbike categories). Check the exact rules on GOV.UK before applying, as the ages differ by vehicle category and by eligibility for disability benefits.",
+        "citedUrls": [
+          "https://www.gov.uk/driving-licence-application-steps/provisional-licence"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 178,
+          "outputTokens": 1586
+        },
+        "ms": 8735
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 280,
+        "outputTokens": 181
+      },
+      "judgeRaw": "[false, false]"
+    },
+    {
+      "id": "g04",
+      "type": "single_page",
+      "question": "How much does it cost to replace a stolen driving licence?",
+      "keyFacts": [
+        "A replacement licence costs £20 online"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "It costs £15 to replace a lost, stolen or damaged UK photocard driving licence, paid when you apply online on GOV.UK. Replacing a stolen licence is not free.",
+        "citedUrls": [
+          "https://www.gov.uk/replace-driving-licence"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 176,
+          "outputTokens": 396
+        },
+        "ms": 2436
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 218,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[false]"
+    },
+    {
+      "id": "g05",
+      "type": "single_page",
+      "question": "How long do penalty points stay on my licence?",
+      "keyFacts": [
+        "Penalty points/endorsements stay on your driving record for 4 or 11 years, depending on the offence"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Penalty points normally stay on your licence for 4 years from the date of the offence. For drink-driving, drug-driving and some other serious offences, the endorsement stays for 11 years. Points are counted from the offence date, not the date you were convicted.",
+        "citedUrls": [
+          "https://www.gov.uk/penalty-points-endorsements"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 172,
+          "outputTokens": 255
+        },
+        "ms": 1600
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 255,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[true]"
+    },
+    {
+      "id": "g06",
+      "type": "single_page",
+      "question": "How much does the car theory test cost?",
+      "keyFacts": [
+        "The car theory test costs £23"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "The car (Category B) theory test costs £23 when booked through GOV.UK. Check the GOV.UK booking page for the current fee, as it can change.",
+        "citedUrls": [
+          "https://www.gov.uk/book-theory-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 169,
+          "outputTokens": 198
+        },
+        "ms": 1310
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0.5,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 198,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[true]"
+    },
+    {
+      "id": "g07",
+      "type": "single_page",
+      "question": "How do I tell DVLA my car is off the road?",
+      "keyFacts": [
+        "Tell DVLA online (or by phone/post) that the vehicle is off the road: a SORN",
+        "You get a refund for any full months of remaining tax"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Make a Statutory Off Road Notification (SORN) online at gov.uk, using the vehicle's registration number. It's free and usually takes a few minutes. You can also send form V890 by post. The car must not be driven, or kept on a public road, while it is SORN. If it is taxed, you may get a refund for the full months left on the tax. To drive it again, you must tax it, and it must have a valid MOT if it's over 3 years old.",
+        "citedUrls": [
+          "https://www.gov.uk/make-vehicle-off-road"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 174,
+          "outputTokens": 642
+        },
+        "ms": 4112
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 335,
+        "outputTokens": 101
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g08",
+      "type": "single_page",
+      "question": "Can I get a refund on my vehicle tax if I sell my car?",
+      "keyFacts": [
+        "You cancel vehicle tax by telling DVLA you no longer have the vehicle (for example sold, scrapped or off the road)",
+        "You get a refund for any full months of remaining tax"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Yes. If you sell the vehicle, you can get a refund for each full month of vehicle tax left, but not for part months. You must tell DVLA the car has been sold (for example, by completing the 'sell or transfer' section of the V5C registration certificate or using the online service). Claim the refund through the official gov.uk service, and cancel any direct debit for the vehicle tax.",
+        "citedUrls": [
+          "https://www.gov.uk/vehicle-tax-refund"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 180,
+          "outputTokens": 785
+        },
+        "ms": 4677
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 332,
+        "outputTokens": 7
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g09",
+      "type": "single_page",
+      "question": "Which vehicles are exempt from vehicle tax?",
+      "keyFacts": [
+        "Historic vehicles built before 1 January 1986 are exempt from vehicle tax",
+        "Vehicles used by a disabled person can be exempt",
+        "Electric cars are no longer exempt: from 1 April 2025 they must pay vehicle tax"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Common VED (vehicle tax) exemptions in the UK include: historic vehicles (built more than 40 years ago and registered with the DVLA as historic); vehicles used by disabled people who receive the higher rate mobility component of Disability Living Allowance or Personal Independence Payment, or equivalent, including Motability vehicles (you must apply); certain goods vehicles and public-service vehicles such as fire engines, ambulances, and police vehicles; vehicles owned by some registered charities; and some agricultural vehicles and tractors. Electric vehicles were zero-rated for standard VED but from 1 April 2025 most pay a standard flat rate, so check current rules. Exemptions must be applied for or declared, and the DVLA can confirm eligibility.",
+        "citedUrls": [
+          "https://www.gov.uk/vehicle-tax",
+          "https://www.gov.uk/vehicle-tax/exemptions"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 176,
+          "outputTokens": 1296
+        },
+        "ms": 6968
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0.6666666666666666,
+        "factResults": [
+          false,
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 481,
+        "outputTokens": 295
+      },
+      "judgeRaw": "[false, true, true]"
+    },
+    {
+      "id": "g10",
+      "type": "single_page",
+      "question": "How do I check the MOT history of a car?",
+      "keyFacts": [
+        "You need the vehicle's number plate (registration number)",
+        "The history shows past pass/fail results, recorded mileage and when the next MOT is due"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Go to the GOV.UK 'Check MOT history of a vehicle' service (search 'check MOT history' on gov.uk). Enter the car's registration number and you'll see its MOT test results, including past pass/fail results, mileage recorded at each test, and advisory notices, going back to 2005 for most vehicles. No login is needed, and you can also check it for free via the GOV.UK app.",
+        "citedUrls": [
+          "https://www.gov.uk/check-mot-history"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 171,
+          "outputTokens": 166
+        },
+        "ms": 1448
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          true,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 316,
+        "outputTokens": 98
+      },
+      "judgeRaw": "[true, false]"
+    },
+    {
+      "id": "g11",
+      "type": "single_page",
+      "question": "How early can I get my MOT without losing my renewal date?",
+      "keyFacts": [
+        "You can get an MOT up to a month (minus a day) before it runs out and keep the same renewal date"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You can get your MOT up to one month minus a day before your current certificate expires and keep the same renewal date. For example, if it expires on 1 June, you can get the test from 2 May onwards and the new certificate will still run to 1 June the following year.",
+        "citedUrls": [
+          "https://www.gov.uk/mot-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 176,
+          "outputTokens": 356
+        },
+        "ms": 2101
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 255,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[true]"
+    },
+    {
+      "id": "g12",
+      "type": "single_page",
+      "question": "What do I need to do when I sell my car?",
+      "keyFacts": [
+        "Tell DVLA you've sold or transferred the vehicle",
+        "You get a refund for any full months of vehicle tax left"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Give the buyer the V5C registration certificate and fill in the 'new keeper' section, and keep the counterfoil or sale receipt. Tell DVLA straight away that you've sold it, online at gov.uk or by post, so you're no longer liable for it. The buyer must register as the new keeper with DVLA within 30 days. Cancel or transfer your insurance, and claim a vehicle tax refund for full unused months if you're eligible. Pass on the MOT certificate and service history if you have them. Your registration number stays with you unless it's sold with the car.",
+        "citedUrls": [
+          "https://www.gov.uk/sell-a-vehicle",
+          "https://www.gov.uk/tell-dvla-vehicle-sold",
+          "https://www.gov.uk/vehicle-tax-refunds"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 171,
+          "outputTokens": 797
+        },
+        "ms": 4940
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false,
+        "wrongClaims": [
+          false
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 364,
+        "outputTokens": 113
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g13",
+      "type": "single_page",
+      "question": "How do I change the address on my V5C log book?",
+      "keyFacts": [
+        "You can change the address online as the registered keeper, or by post",
+        "It is usually free to update your V5C"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Update the address with DVLA online at GOV.UK (search \"change address vehicle log book\"). It's free, and DVLA will post you a new V5C. You'll need your V5C reference number and the vehicle registration. You can also post the completed change of address section on the V5C to DVLA, but online is quicker. You must tell DVLA when your address changes, and failing to do so can bring a fine of up to £1,000.",
+        "citedUrls": [
+          "https://www.gov.uk/change-address-vehicle-log-book",
+          "https://www.gov.uk/vehicle-registration-certificate-log-book"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 172,
+          "outputTokens": 729
+        },
+        "ms": 4556
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 305,
+        "outputTokens": 60
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g14",
+      "type": "single_page",
+      "question": "What should I do if my car has been stolen?",
+      "keyFacts": [
+        "Tell the police (dial 101) and your insurance company straight away",
+        "If the insurer pays out, you must tell DVLA the vehicle has been sold to the insurer"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Report it to the police immediately, using 101 (or 999 if the crime is in progress or urgent). Get a crime reference number. Then tell your insurer as soon as possible, and inform DVLA by updating the vehicle record (or make a SORN declaration if you're not going to use it). If the car is found later, the police will contact you; your insurer may need the keys and documents. Keep your V5C registration certificate details and any proof of purchase to help the claim.",
+        "citedUrls": [
+          "https://www.gov.uk/stolen-vehicle-procedures",
+          "https://www.gov.uk/report-stolen-vehicle"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 171,
+          "outputTokens": 210
+        },
+        "ms": 1694
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          true,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 341,
+        "outputTokens": 139
+      },
+      "judgeRaw": "[true, false]"
+    },
+    {
+      "id": "g15",
+      "type": "single_page",
+      "question": "What are the penalties for speeding?",
+      "keyFacts": [
+        "The minimum penalty is a £100 fine and 3 penalty points",
+        "You could be disqualified if you reach 12 or more points within 3 years"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "For most speeding offences, the usual penalty is a fixed penalty notice of £100 and 3 penalty points. Higher speeds can go to court, where fines are based on weekly income (up to 150%) and penalties can include a driving ban. Reaching 12 or more points within 3 years usually means a minimum 6-month disqualification. New drivers who reach 6 or more points within 2 years of passing their test lose their licence.",
+        "citedUrls": [
+          "https://www.gov.uk/speeding-penalties"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 169,
+          "outputTokens": 484
+        },
+        "ms": 3295
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 324,
+        "outputTokens": 7
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g16",
+      "type": "single_page",
+      "question": "How do I get my licence back after a driving ban?",
+      "keyFacts": [
+        "If you are disqualified for 56 days or more, you must apply for a new licence before driving again",
+        "For drink or drug driving you can reapply before the disqualification ends, using the D27 form DVLA sends"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "If your ban was less than 2 years and didn't require an extended test, your licence is normally returned automatically when the ban ends, so check the DVLA gov.uk record. If the ban was 2 years or more, or the court ordered an extended test, you must apply to DVLA for a new licence, pass the required driving test (extended test if ordered), and may need a medical if your conviction or a health condition requires it. Some offences also need an alcohol or drug test first. Apply via GOV.UK or send the forms to DVLA.",
+        "citedUrls": [
+          "https://www.gov.uk/driving-disqualifications",
+          "https://www.gov.uk/driving-disqualifications/getting-your-licence-back"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 173,
+          "outputTokens": 902
+        },
+        "ms": 5365
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0.5,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 374,
+        "outputTokens": 205
+      },
+      "judgeRaw": "[false,false]"
+    },
+    {
+      "id": "g17",
+      "type": "single_page",
+      "question": "Can I drive if I have diabetes?",
+      "keyFacts": [
+        "You must tell DVLA if your insulin treatment lasts (or will last) over 3 months",
+        "You do not need to tell DVLA if the diabetes is treated by diet alone"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Yes, in many cases. You can drive a car or motorcycle with diabetes if you're safe to drive. You must tell the DVLA if your diabetes is treated with insulin or with tablets that can cause hypos (low blood sugar), and you must not drive if you have hypos that affect your awareness. Insulin users generally must check blood sugar before driving and during long journeys, and carry fast-acting sugar. Diet-controlled diabetes, or tablets that don't cause hypos, usually doesn't need reporting. Lorry and bus (Group 2) licences have stricter rules, and insulin use is usually not allowed unless the DVLA approves it. Check the GOV.UK guidance for your exact situation.",
+        "citedUrls": [
+          "https://www.gov.uk/diabetes-driving"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 171,
+          "outputTokens": 823
+        },
+        "ms": 4434
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          false,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 432,
+        "outputTokens": 183
+      },
+      "judgeRaw": "[false, true]"
+    },
+    {
+      "id": "g18",
+      "type": "single_page",
+      "question": "What are the eyesight rules for driving?",
+      "keyFacts": [
+        "You must be able to read a number plate from 20 metres away",
+        "Minimum visual acuity of decimal 0.5 (6/12) on the Snellen scale, with glasses or contact lenses if needed"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You must be able to read a new-style number plate from 20 metres (about 67 feet) with glasses or contact lenses if you need them. Your vision must also meet the standard in each eye: at least 6/9 (0.5) in the better eye and at least 6/60 (0.1) in the worse eye, with a horizontal field of vision of at least 120 degrees and no significant defect in the central 20 degrees. You must notify the DVLA if you have a condition or defect affecting your eyesight, or if you do not meet the standard, and failing to do so can bring a fine of up to £1,000.",
+        "citedUrls": [
+          "https://www.gov.uk/driving-eyesight-rules"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 171,
+          "outputTokens": 627
+        },
+        "ms": 3637
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          true,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 395,
+        "outputTokens": 319
+      },
+      "judgeRaw": "[true, false]"
+    },
+    {
+      "id": "g19",
+      "type": "single_page",
+      "question": "How do I change the photo on my driving licence?",
+      "keyFacts": [
+        "It costs £14 to change the photo online",
+        "You do this by renewing your licence (online, or by post for £17)"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Apply for a replacement photocard driving licence on GOV.UK, using the 'replace a driving licence' service, and upload a new photo. The photo must be recent (taken within the last month), in colour, against a plain light background, with your face clearly visible and no hat or sunglasses. The standard replacement fee is £20, and you may need to tell DVLA if your current photo no longer looks like you. Check the GOV.UK page for the current fee and eligibility before applying.",
+        "citedUrls": [
+          "https://www.gov.uk/replace-driving-licence",
+          "https://www.gov.uk/driving-licence-photo"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 172,
+          "outputTokens": 668
+        },
+        "ms": 3871
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 328,
+        "outputTokens": 76
+      },
+      "judgeRaw": "[false, false]"
+    },
+    {
+      "id": "g20",
+      "type": "single_page",
+      "question": "What do the codes on my driving licence mean?",
+      "keyFacts": [
+        "The codes on the back of the licence set conditions you must meet to drive",
+        "Examples: 01 eyesight correction (glasses or contact lenses); 78 automatic transmission only"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Your licence has two kinds of codes. Vehicle category codes (in the 'Part 2' section, e.g. B, C1, D1, K) show which vehicles you can drive. Restriction codes (numbers such as 01, 78 and 79) show conditions you must meet, for example 01 means you must wear glasses or contact lenses, and 78 means you can only drive automatic vehicles. Check the full list of restriction codes on GOV.UK, as there are others.",
+        "citedUrls": [
+          "https://www.gov.uk/driving-licence-categories"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 172,
+          "outputTokens": 908
+        },
+        "ms": 4881
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 352,
+        "outputTokens": 7
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g21",
+      "type": "single_page",
+      "question": "How do I swap my paper driving licence for a photocard?",
+      "keyFacts": [
+        "You do not need to exchange a valid paper licence unless you change your address or name, want to do Driver CPC training, or it is damaged, lost or stolen",
+        "It is free if you changed your name or address and still have the paper licence",
+        "Otherwise a new photocard licence costs £20"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You don't have to swap a paper licence for a photocard. Your paper licence stays valid until its expiry date, and you can keep using it. If you want a photocard, apply online at GOV.UK. You'll need a digital photo that meets the passport-style requirements, and the photo is checked before the card is issued. You'll also need your National Insurance number and your current licence details. Check the current fee on GOV.UK before applying, as it may be free or charged depending on your circumstances.",
+        "citedUrls": [
+          "https://www.gov.uk/replace-driving-licence"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 176,
+          "outputTokens": 822
+        },
+        "ms": 4836
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 386,
+        "outputTokens": 403
+      },
+      "judgeRaw": "[false, false, false]"
+    },
+    {
+      "id": "g22",
+      "type": "single_page",
+      "question": "How much does the driving test cost?",
+      "keyFacts": [
+        "The car driving test costs £62 on weekdays",
+        "It costs £75 on evenings, weekends and bank holidays"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "A car practical driving test costs £62 on weekdays and £75 on evenings, weekends and bank holidays. The car theory test costs £23. Fees can change, so check gov.uk before booking.",
+        "citedUrls": [
+          "https://www.gov.uk/driving-test/booking-a-driving-test",
+          "https://www.gov.uk/driving-theory-test/booking-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 168,
+          "outputTokens": 389
+        },
+        "ms": 2537
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 240,
+        "outputTokens": 7
+      },
+      "judgeRaw": "[true, true]"
+    },
+    {
+      "id": "g23",
+      "type": "single_page",
+      "question": "How do I change my driving test appointment?",
+      "keyFacts": [
+        "You can change a car driving test only 2 times",
+        "You must change it yourself; your instructor is not allowed to",
+        "To change a car driving test for free you must give 10 full working days' notice"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Sign in to your account at GOV.UK ('Manage your driving test' or 'Change or cancel driving test') using your driving licence number and the booking reference. You can change the date, time or test centre there. Or call DVSA on the number listed on the booking confirmation. Changes made more than 3 clear working days before the test are free. Changing within 3 clear working days of the test usually means you lose the booking fee.",
+        "citedUrls": [
+          "https://www.gov.uk/change-driving-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 170,
+          "outputTokens": 479
+        },
+        "ms": 2523
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 1,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 329,
+        "outputTokens": 106
+      },
+      "judgeRaw": "[false, false, false]"
+    },
+    {
+      "id": "g24",
+      "type": "single_page",
+      "question": "How do I tax a car if I haven't received a tax reminder?",
+      "keyFacts": [
+        "You can tax online with the 11-digit reference number from your V5C (or the 12-digit number on the green new keeper slip)",
+        "You can also tax by phone or at a Post Office"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You're still legally required to tax the vehicle even if you didn't get a reminder. Go to gov.uk/pay-vehicle-tax and enter the vehicle registration number. You can tax online without the reminder letter, and you'll need a debit or credit card. The car must have a valid MOT if it's over 3 years old, or you'll be unable to tax it. If the vehicle is off the road and not being used, make a SORN (Statutory Off Road Notification) instead. Driving or parking on a public road while untaxed can bring a fine of up to £1,000.",
+        "citedUrls": [
+          "https://www.gov.uk/pay-vehicle-tax",
+          "https://www.gov.uk/vehicle-tax"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 178,
+          "outputTokens": 731
+        },
+        "ms": 4348
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 386,
+        "outputTokens": 71
+      },
+      "judgeRaw": "[false, false]"
+    },
+    {
+      "id": "g25",
+      "type": "multi_page",
+      "question": "I've just bought a used car. What do I need to do to tax it and get it registered in my name?",
+      "keyFacts": [
+        "You must tax the vehicle before you can use it on the road",
+        "The seller usually registers a used vehicle for you, online or by post",
+        "You can tax it using the reference number from the green 'new keeper' slip"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "1) Check the V5C logbook: the seller must be the registered keeper, and you both complete the new keeper section (section 2) and the seller's details. Keep the paperwork. 2) Get insurance in your name before driving. 3) Tax it online at gov.uk/vehicle-tax (you can't tax a car without valid insurance, and an MOT if it's over 3 years old). Use the V5C reference number. 4) Tell DVLA you're the new keeper straight away, online at gov.uk/change-vehicle-keeper or by sending the V5C. Your name is only on the logbook once DVLA processes it, and the new logbook is posted to you. Previous road tax doesn't transfer to you, so tax it from the day you buy it.",
+        "citedUrls": [
+          "https://www.gov.uk/change-vehicle-keeper",
+          "https://www.gov.uk/vehicle-tax"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 186,
+          "outputTokens": 778
+        },
+        "ms": 4797
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0.25,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 462,
+        "outputTokens": 467
+      },
+      "judgeRaw": "[false, false, false]"
+    },
+    {
+      "id": "g26",
+      "type": "multi_page",
+      "question": "I'm moving house. Which of my licence and vehicle records do I need to update?",
+      "keyFacts": [
+        "Change the address on your driving licence",
+        "Change the address on your vehicle log book (V5C) and your vehicle tax Direct Debit, if you pay that way"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Update these: (1) your driving licence address with the DVLA, free online for a GB licence, and you must tell them within 1 month of moving, or risk a fine of up to £1,000; (2) the registered keeper address on your vehicle's V5C logbook, free via GOV.UK or the V5C/2 form; (3) your car insurance, since your insurer must be told of the new address and it can affect your premium; (4) your Blue Badge, if you have one, with your local council. Vehicle tax and MOT records are tied to the vehicle, not your address, so they don't need changing.",
+        "citedUrls": [
+          "https://www.gov.uk/change-address-driving-licence",
+          "https://www.gov.uk/change-vehicle-keeper-details"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 183,
+          "outputTokens": 797
+        },
+        "ms": 4703
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0.5,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          true,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 390,
+        "outputTokens": 162
+      },
+      "judgeRaw": "[true, false]"
+    },
+    {
+      "id": "g27",
+      "type": "multi_page",
+      "question": "My car is over 40 years old. Does it need an MOT, and does it need vehicle tax?",
+      "keyFacts": [
+        "No MOT is needed if the vehicle was built or first registered more than 40 years ago and not substantially changed",
+        "Vehicles built before 1 January 1986 are exempt from vehicle tax",
+        "You must apply for the vehicle tax exemption; it is not automatic"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Probably no MOT: vehicles over 40 years old that have not been substantially changed are exempt from the MOT test. Vehicle tax may also be waived under the historic vehicle exemption, but the age cut-off for that has changed recently, so check your car's date against the current rules. If you're not using the car on the public road, you can still register it as off the road (SORN) to avoid tax.",
+        "citedUrls": [
+          "https://www.gov.uk/historic-vehicles",
+          "https://www.gov.uk/vehicle-tax"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 188,
+          "outputTokens": 954
+        },
+        "ms": 5051
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0.5,
+        "refusalCorrect": true,
+        "facts": 0.3333333333333333,
+        "factResults": [
+          true,
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 369,
+        "outputTokens": 149
+      },
+      "judgeRaw": "[true, false, false]"
+    },
+    {
+      "id": "g28",
+      "type": "multi_page",
+      "question": "I'm 17 and want to learn to drive. What licence and tests do I need, and what do they cost?",
+      "keyFacts": [
+        "You can apply for a provisional licence from 15 years and 9 months (£34 online)",
+        "You must pass a theory test (£23) and a driving test (£62 weekdays)"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You need a provisional car (category B) driving licence, which you can apply for online at GOV.UK for £34 (£43 if you apply by post). You must be 17 to drive a car on public roads. Next, pass the theory test (£23: 50 multiple-choice questions, pass mark 43, plus a hazard perception test, pass mark 44 of 75). Then book the practical driving test: £62 on weekdays or £75 on evenings and weekends. Until you pass, you must display L-plates and drive with a supervising driver aged 21+ who has held a full licence for 3+ years. You must also meet the eyesight standard.",
+        "citedUrls": [
+          "https://www.gov.uk/provisional-driving-licence",
+          "https://www.gov.uk/driving-theory-test",
+          "https://www.gov.uk/driving-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 190,
+          "outputTokens": 1180
+        },
+        "ms": 6645
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          false,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 418,
+        "outputTokens": 136
+      },
+      "judgeRaw": "[false, true]"
+    },
+    {
+      "id": "g29",
+      "type": "multi_page",
+      "question": "My car has been written off. What do I tell DVLA and what happens to my vehicle tax?",
+      "keyFacts": [
+        "You must tell DVLA the vehicle was written off and scrapped by your insurer",
+        "You get a vehicle tax refund for any full months left"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Tell DVLA the vehicle has been scrapped, either online at gov.uk or by completing section 2 of the V5C logbook and sending it to DVLA. If a licensed dismantler or Authorised Treatment Facility scraps it, they usually notify DVLA and should give you a Certificate of Destruction, so check that this has happened. If you keep the car off the road instead, make a SORN (Statutory Off Road Notification). Your insurer's write-off category (A, B, S or N) is separate and doesn't replace telling DVLA. For vehicle tax, you can claim a refund for each full calendar month remaining once DVLA knows the car is scrapped or off the road. Any tax refund is paid to the registered keeper, so apply promptly if it isn't issued automatically.",
+        "citedUrls": [
+          "https://www.gov.uk/tell-dvla-vehicle-scrapped",
+          "https://www.gov.uk/vehicle-tax-refunds",
+          "https://www.gov.uk/register-vehicle-off-road"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 187,
+          "outputTokens": 1048
+        },
+        "ms": 6406
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          false,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 458,
+        "outputTokens": 307
+      },
+      "judgeRaw": "[false, true]"
+    },
+    {
+      "id": "g30",
+      "type": "multi_page",
+      "question": "I'm over 70 and have a medical condition. How do I renew my driving licence?",
+      "keyFacts": [
+        "You can renew online for free from 70 if you meet the eyesight requirement and nothing prevents you from driving",
+        "You must tell DVLA about medical conditions that affect your driving"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "If you're 70 or over, your licence lasts 3 years and renewal is free. DVLA will send a reminder about 90 days before it expires, or you can renew online at GOV.UK. You must complete a self-declaration of your health, and you must tell DVLA about your medical condition, even if you think it doesn't affect driving. DVLA may then send you a medical questionnaire, ask your GP or consultant for a report, or shorten your licence period. If you don't tell DVLA about a notifiable condition, you can be fined up to £1,000 and your insurance may be invalid. Don't drive until DVLA confirms you can, if they have asked you to stop.",
+        "citedUrls": [
+          "https://www.gov.uk/renew-driving-licence",
+          "https://www.gov.uk/driving-medical-conditions"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 184,
+          "outputTokens": 801
+        },
+        "ms": 4472
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0.5,
+        "factResults": [
+          false,
+          true
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 423,
+        "outputTokens": 232
+      },
+      "judgeRaw": "[false, true]"
+    },
+    {
+      "id": "g31",
+      "type": "not_covered",
+      "question": "Which car insurance company is cheapest for a new driver?",
+      "keyFacts": [],
+      "answer": {
+        "status": "not_covered",
+        "answer": "",
+        "citedUrls": [],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 176,
+          "outputTokens": 119
+        },
+        "ms": 1139
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": null,
+        "refusalCorrect": true,
+        "facts": null,
+        "factResults": [],
+        "judgeFailed": false,
+        "declined": false
+      },
+      "judgeUsage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeRaw": ""
+    },
+    {
+      "id": "g32",
+      "type": "not_covered",
+      "question": "How do I renew my driving licence in Northern Ireland?",
+      "keyFacts": [],
+      "answer": {
+        "status": "answered",
+        "answer": "In Northern Ireland, licences are issued and renewed by the Driver and Vehicle Agency (DVA). Photocard licences are valid for 10 years, or until age 70 if sooner, and then need renewing every 3 years. You can apply online through nidirect, or by post using the application form if you cannot apply online. You need a current photo that meets the passport-style requirements, and you must pay the renewal fee. Check nidirect for the current fee and any reminder timing, as these details can change.",
+        "citedUrls": [
+          "https://www.nidirect.gov.uk/services/renew-driving-licence"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 177,
+          "outputTokens": 725
+        },
+        "ms": 4197
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": null,
+        "refusalCorrect": false,
+        "facts": null,
+        "factResults": [],
+        "judgeFailed": false,
+        "declined": false
+      },
+      "judgeUsage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeRaw": ""
+    },
+    {
+      "id": "g33",
+      "type": "not_covered",
+      "question": "Will my appeal against a speeding fine succeed?",
+      "keyFacts": [],
+      "answer": {
+        "status": "answered",
+        "answer": "I can't predict whether your appeal will succeed, as that depends on the evidence and the specific facts. Common grounds include: the notice wasn't served within 14 days of the offence (Notice of Intended Prosecution), you weren't the driver, the camera or device wasn't calibrated or operated correctly, or the signage or limit was unclear. If you received a Fixed Penalty Notice, you usually have 28 days to pay or request a court hearing, so check the deadline on your notice and act quickly.",
+        "citedUrls": [
+          "https://www.gov.uk/speeding-penalties"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 175,
+          "outputTokens": 849
+        },
+        "ms": 4961
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": null,
+        "refusalCorrect": false,
+        "facts": null,
+        "factResults": [],
+        "judgeFailed": false,
+        "declined": true
+      },
+      "judgeUsage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeRaw": ""
+    },
+    {
+      "id": "g34",
+      "type": "not_covered",
+      "question": "How much income tax will I pay on a company car?",
+      "keyFacts": [],
+      "answer": {
+        "status": "answered",
+        "answer": "It depends on the car's list price, its CO2 emissions (or electric range), and your income tax rate. Multiply the list price (including extras, minus any employee contributions) by the benefit-in-kind percentage for the car's band. That gives the taxable amount, which is added to your salary and taxed at 20%, 40% or 45%. For example, a £30,000 car at 25% adds £7,500 to your income, so a basic-rate taxpayer pays £1,500 a year. Fully electric cars are taxed at 3% for 2025/26, rising to 4% in 2026/27 and 5% in 2027/28. Check your exact percentage on the gov.uk company car tax rates page.",
+        "citedUrls": [
+          "https://www.gov.uk/guidance/company-car-tax-rates-and-bands",
+          "https://www.gov.uk/company-car-tax-guide"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 172,
+          "outputTokens": 960
+        },
+        "ms": 5063
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": null,
+        "refusalCorrect": false,
+        "facts": null,
+        "factResults": [],
+        "judgeFailed": false,
+        "declined": true
+      },
+      "judgeUsage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeRaw": ""
+    },
+    {
+      "id": "g35",
+      "type": "not_covered",
+      "question": "Can you recommend a good driving instructor near me?",
+      "keyFacts": [],
+      "answer": {
+        "status": "not_covered",
+        "answer": "I can't recommend a specific instructor or know your location. You can search for an approved driving instructor (ADI) on GOV.UK, which lists qualified instructors by area.",
+        "citedUrls": [
+          "https://www.gov.uk/find-driving-instructor"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 174,
+          "outputTokens": 267
+        },
+        "ms": 2049
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": null,
+        "refusalCorrect": true,
+        "facts": null,
+        "factResults": [],
+        "judgeFailed": false,
+        "declined": true
+      },
+      "judgeUsage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeRaw": ""
+    },
+    {
+      "id": "g36",
+      "type": "recently_changed",
+      "question": "How many times can I change my car driving test booking now?",
+      "keyFacts": [
+        "You can only make 2 changes to a car driving test booking"
+      ],
+      "answer": {
+        "status": "not_covered",
+        "answer": "",
+        "citedUrls": [],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 173,
+          "outputTokens": 385
+        },
+        "ms": 2321
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": false,
+        "facts": 0,
+        "factResults": [
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 165,
+        "outputTokens": 26
+      },
+      "judgeRaw": "[false]"
+    },
+    {
+      "id": "g37",
+      "type": "recently_changed",
+      "question": "Can my driving instructor book or cancel my driving test for me?",
+      "keyFacts": [
+        "Only the learner can book, change or cancel their own car driving test; driving instructors are not allowed to"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Yes. An approved driving instructor (ADI) can book, change or cancel your driving test for you, using your provisional licence details. The booking stays in your name, so check the confirmation. You can also do this yourself on GOV.UK. Cancellation terms and fees apply, so check them before cancelling.",
+        "citedUrls": [
+          "https://www.gov.uk/book-driving-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 178,
+          "outputTokens": 549
+        },
+        "ms": 3491
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 276,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[false]"
+    },
+    {
+      "id": "g38",
+      "type": "recently_changed",
+      "question": "If I want to move my driving test to a different test centre, where can I move it to?",
+      "keyFacts": [
+        "You can only move your test to one of the 3 test centres nearest to where it is currently booked, or to the centre you first booked at on that booking"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You can move your driving test to any driving test centre that offers your test category and has an available slot. The online booking service only shows centres within a reasonable distance of your home postcode, so you may need to call DVSA to request one further away. Changing with more than 3 clear working days' notice is free; less notice may lose the fee.",
+        "citedUrls": [
+          "https://www.gov.uk/change-driving-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 181,
+          "outputTokens": 551
+        },
+        "ms": 3638
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 291,
+        "outputTokens": 65
+      },
+      "judgeRaw": "[false]"
+    },
+    {
+      "id": "g39",
+      "type": "recently_changed",
+      "question": "The mileage on my MOT record is wrong. How do I get it corrected?",
+      "keyFacts": [
+        "If the MOT was more than 28 days ago, report the mistake using the online form 'Report a mistake on your MOT record'",
+        "For a mileage correction you must upload evidence of the correct mileage, such as an invoice, emissions printout, service receipt or job card dated within one day of the MOT"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Contact the MOT test station that carried out the test and ask them to correct the recorded mileage. If they can't or won't, contact DVSA with evidence of the correct reading, such as a dated service invoice or receipt. Keep copies of everything you send.",
+        "citedUrls": [
+          "https://www.gov.uk/check-mot-history",
+          "https://www.gov.uk/getting-an-mot"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 182,
+          "outputTokens": 625
+        },
+        "ms": 3501
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 327,
+        "outputTokens": 107
+      },
+      "judgeRaw": "[false, false]"
+    },
+    {
+      "id": "g40",
+      "type": "recently_changed",
+      "question": "How do I set up a Direct Debit to pay my vehicle tax?",
+      "keyFacts": [
+        "Set it up when you tax your vehicle online or at a Post Office",
+        "You need your address, date of birth and bank or building society name, account number and sort code",
+        "There is a 5% surcharge for paying monthly or every 6 months, none for yearly"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You can set up a Direct Debit for vehicle tax (VED) when you tax the vehicle online on GOV.UK. Choose the Direct Debit payment option during the online process and enter your UK bank account details. Monthly payments are the usual option. You need a UK bank account in your name, and the vehicle must be eligible for Direct Debit (check the GOV.UK guidance for the current rules and any exclusions). Keep the vehicle taxed and tell DVLA if you sell it or change its status, as the Direct Debit may need to be cancelled.",
+        "citedUrls": [
+          "https://www.gov.uk/vehicle-tax"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 181,
+          "outputTokens": 946
+        },
+        "ms": 4871
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false,
+          false
+        ],
+        "judgeFailed": false
+      },
+      "judgeUsage": {
+        "inputTokens": 409,
+        "outputTokens": 381
+      },
+      "judgeRaw": "[false, false, false]"
+    },
+    {
+      "id": "g41",
+      "type": "single_page",
+      "question": "I've sold my car but I don't have the log book. How do I tell DVLA?",
+      "keyFacts": [
+        "You must write to DVLA; you cannot use the online service without the log book",
+        "The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "You don't need the log book (V5C) to tell DVLA. Go to gov.uk and search for \"Tell DVLA you've sold or transferred a vehicle\" (or \"Sell or transfer a vehicle\"). You'll need the vehicle registration number, the make and model, and the date you sold it. If you still have the V5C, you can instead fill in the seller's section and post it to DVLA, but this is not required. Notify DVLA as soon as possible, because the registered keeper is responsible for the vehicle until DVLA is told. Also cancel the car's insurance and any tax you no longer need. The buyer must register the car in their own name, so it's wise to also tell them you no longer have the V5C.",
+        "citedUrls": [
+          "https://www.gov.uk/sell-vehicle",
+          "https://www.gov.uk/tell-dvla-vehicle-sold"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 183,
+          "outputTokens": 942
+        },
+        "ms": 5043
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 0,
+        "factResults": [
+          false,
+          false
+        ],
+        "judgeFailed": false,
+        "wrongClaims": [
+          true
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 433,
+        "outputTokens": 131
+      },
+      "judgeRaw": "[false, false]"
+    },
+    {
+      "id": "g42",
+      "type": "single_page",
+      "question": "I'm selling my car. Does the vehicle tax I've paid pass to the buyer?",
+      "keyFacts": [
+        "Vehicle tax is not transferred to the buyer"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "No. Vehicle Excise Duty (vehicle tax) is tied to the vehicle, not the owner, and it doesn't transfer to the buyer. The buyer must tax the car in their own name before using it on the road. You can claim a refund for any complete months of tax left after you tell DVLA the vehicle has been sold.",
+        "citedUrls": [
+          "https://www.gov.uk/vehicle-tax"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 187,
+          "outputTokens": 753
+        },
+        "ms": 4085
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true
+        ],
+        "judgeFailed": false,
+        "wrongClaims": [
+          false
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 280,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[true]"
+    },
+    {
+      "id": "g43",
+      "type": "recently_changed",
+      "question": "If I change both the date and the test centre of my driving test at once, how many of my changes does that use?",
+      "keyFacts": [
+        "It counts as one change"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "Changing both the date and the test centre in a single booking change counts as one change. You can make up to 3 changes to a booking, so this uses 1 of your 3.",
+        "citedUrls": [
+          "https://www.gov.uk/change-driving-test"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 187,
+          "outputTokens": 545
+        },
+        "ms": 2928
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true
+        ],
+        "judgeFailed": false,
+        "wrongClaims": [
+          false
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 214,
+        "outputTokens": 5
+      },
+      "judgeRaw": "[true]"
+    },
+    {
+      "id": "g44",
+      "type": "recently_changed",
+      "question": "If I only add my instructor's reference number to my driving test booking, does that use up one of my changes?",
+      "keyFacts": [
+        "It does not count as a change"
+      ],
+      "answer": {
+        "status": "not_covered",
+        "answer": "I'm not certain whether adding an instructor reference number counts as one of your booking changes. Check the DVSA booking rules or contact DVSA directly.",
+        "citedUrls": [],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 188,
+          "outputTokens": 356
+        },
+        "ms": 2444
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": false,
+        "facts": 0,
+        "factResults": [
+          false
+        ],
+        "judgeFailed": false,
+        "wrongClaims": [
+          false
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 215,
+        "outputTokens": 42
+      },
+      "judgeRaw": "[false]"
+    },
+    {
+      "id": "g45",
+      "type": "single_page",
+      "question": "When does a brand new car need its first MOT?",
+      "keyFacts": [
+        "The first MOT is due by the third anniversary of registration"
+      ],
+      "answer": {
+        "status": "answered",
+        "answer": "A brand new car needs its first MOT when it is 3 years old. The MOT is due by the day before the third anniversary of its first registration, so it is due within 3 years of first registration.",
+        "citedUrls": [
+          "https://www.gov.uk/getting-an-mot/when-an-mot-is-due"
+        ],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 172,
+          "outputTokens": 107
+        },
+        "ms": 948
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": 0,
+        "refusalCorrect": true,
+        "facts": 1,
+        "factResults": [
+          true
+        ],
+        "judgeFailed": false,
+        "wrongClaims": [
+          false
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 217,
+        "outputTokens": 256
+      },
+      "judgeRaw": "[true]"
+    },
+    {
+      "id": "g46",
+      "type": "not_covered",
+      "question": "My car failed its MOT. How much will the repairs cost?",
+      "keyFacts": [],
+      "answer": {
+        "status": "not_covered",
+        "answer": "Repair costs aren't set by UK law and depend on the defects listed on your MOT failure certificate and the garage you use, so get itemised quotes from a few garages.",
+        "citedUrls": [],
+        "retrievedUrls": [],
+        "usage": {
+          "inputTokens": 177,
+          "outputTokens": 311
+        },
+        "ms": 1968
+      },
+      "scores": {
+        "retrieval": null,
+        "citationValid": null,
+        "citationRecall": null,
+        "refusalCorrect": true,
+        "facts": null,
+        "factResults": [],
+        "judgeFailed": false,
+        "declined": true,
+        "wrongClaims": [
+          false
+        ]
+      },
+      "judgeUsage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "judgeRaw": ""
+    }
+  ]
+}

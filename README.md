@@ -21,11 +21,11 @@ These tests are called **evals** (short for "evaluations"). Think of an exam wit
 
 | Approach | Expected facts included |
 | --- | --- |
-| AI answering from memory | 53% |
-| AI with one search | 82% |
-| AI that can search several times and read pages | 97% |
+| AI answering from memory | 51% |
+| AI with one search | 84% |
+| AI that can search several times and read pages | 90% |
 
-**Treat these figures as early results.** They come from one run on 40 questions, and the expected answers were drafted by AI and only partly checked by me. A mistake has since been found in one of them. The test now has 46 harder questions, which have not all been run yet.
+**Treat these figures with care.** They come from 46 questions, 40 of which have expected facts. AI drafted those facts and checked them against GOV.UK. I hand-checked only a sample. A second marking run scored the last approach at 94%, so small differences are not proof.
 
 A high score also does not mean every answer is right: these figures do not count extra wrong statements.
 

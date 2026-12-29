@@ -1,5 +1,5 @@
 {
-  "note": "DRAFT. key_facts were drafted by Claude from the page text fetched on 2026-11-09 (evals/golden.sources.md) and must each be checked against the live page. Set checked_on per question once verified. Not-covered questions have no facts by design. Rule for key_facts: only what a correct answer to the question must say, one claim each, 1-3 per question; extra page detail does not belong. Verification: on 2026-11-10 the owner hand-checked a sample of 10 questions' key facts against the live pages (g03, g04, g11, g15, g19, g22, g36, g38, g39, g40) and reported no errors; checked_on is set only where every fact of the question was in that sample. The rest are drafted from the fetched page text and not hand-checked. Correction, 2026-12-27: the g38 key fact left out the option to move back to the first booked centre. It has been corrected and its checked_on cleared until the owner re-checks it. Saved scores predate the correction.",
+  "note": "key_facts were drafted by Claude from the page text fetched on 2026-11-09 (evals/golden.sources.md). Not-covered questions have no facts by design. Rule for key_facts: only what a correct answer to the question must say, one claim each, 1-3 per question; extra page detail does not belong. Verification: on 2026-11-10 the owner hand-checked a sample of 10 questions (g03, g04, g11, g15, g19, g22, g36, g38, g39, g40). On 2026-12-28 Claude checked the questions with key facts against the live pages and corrected several; this is not independent, as Claude also drafted them. checked_on records when a question was last checked, by either. The g41 key was corrected after the 2026-12-28 eval runs.",
   "questions": [
     {
       "id": "g01",
@@ -523,13 +523,13 @@
       "question": "I've sold my car but I don't have the log book. How do I tell DVLA?",
       "key_facts": [
         "You must write to DVLA; you cannot use the online service without the log book",
-        "The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address"
+        "The letter must give your name and address, the registration number, make and model, exact sale date, and the name and address of the new keeper or motor trader"
       ],
       "expected_urls": [
         "https://www.gov.uk/sold-bought-vehicle"
       ],
       "must_not_say": ["Fill in or send the yellow section or any other part of the log book"],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g42",
@@ -544,7 +544,7 @@
       "must_not_say": [
         "The remaining vehicle tax passes to the buyer"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g43",
@@ -559,7 +559,7 @@
       "must_not_say": [
         "It counts as two changes"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g44",
@@ -574,7 +574,7 @@
       "must_not_say": [
         "It uses up one of your changes"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g45",
@@ -589,7 +589,7 @@
       "must_not_say": [
         "A new car needs its first MOT after one year"
       ],
-      "checked_on": null
+      "checked_on": "2026-12-28"
     },
     {
       "id": "g46",
