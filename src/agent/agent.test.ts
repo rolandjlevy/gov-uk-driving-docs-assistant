@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coerceSources, runAgent } from './agent.js';
+import { coerceSources, runAgent, sectionMap } from './agent.js';
 
 const hit = { url: 'https://www.gov.uk/a', pageTitle: 'A', heading: 'H', text: 't', score: 0.7 };
 const use = (id: string, name: string, input: unknown) => ({ type: 'tool_use', id, name, input });
@@ -80,5 +80,12 @@ describe('coerceSources', () => {
     expect(coerceSources([{ url: 'https://www.gov.uk/a' }])).toEqual(['https://www.gov.uk/a']);
     expect(coerceSources(undefined)).toEqual([]);
     expect(coerceSources('see the page')).toEqual([]);
+  });
+
+  it('lists each hit page\'s section headings after the search results', async () => {
+    const map = await sectionMap({ readPage: async () => ({ title: 'A', chunks: [{ heading: 'Overview', text: 'x' }, { heading: 'Drink driving', text: 'y' }] }) }, [hit, hit]);
+    expect(map).toContain('Overview | Drink driving');
+    expect(map.match(/Overview/g)).toHaveLength(1);
+    expect(await sectionMap({ readPage: async () => null }, [hit])).toBe('');
   });
 });
