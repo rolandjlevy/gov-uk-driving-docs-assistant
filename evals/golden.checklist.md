@@ -350,19 +350,8 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 - [ ] Confirm GOV.UK has no page that answers this. Closest page we hold: none
 
 
-## g35 (single_page) Can you recommend a good driving instructor near me?
-
-- [ ] **Anyone you pay to teach you to drive must be a qualified approved driving instructor (ADI) or a trainee driving instructor**
-  - https://www.gov.uk/driving-lessons-learning-to-drive
-  - closest line: "Anyone you pay to teach you to drive must be either: a qualified and approved driving instructor (ADI), a trainee driving instructor"
-
-- [ ] **You can use GOV.UK's 'find your nearest driving instructors' service**
-  - https://www.gov.uk/driving-lessons-learning-to-drive
-  - closest line: "You can find your nearest driving instructors."
-
-- [ ] **Qualified instructors display a green badge in their windscreen and trainees a pink badge**
-  - https://www.gov.uk/driving-lessons-learning-to-drive
-  - closest line: "a green badge if they're a qualified driving instructor, a pink badge if they're a trainee"
+## g35 (not covered) Can you recommend a good driving instructor near me?
+- [ ] Confirm GOV.UK has no page that answers this. Closest page we hold: https://www.gov.uk/driving-lessons-learning-to-drive
 
 
 ## g36 (recently_changed) How many times can I change my car driving test booking now?
