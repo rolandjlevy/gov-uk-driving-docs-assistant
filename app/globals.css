@@ -107,3 +107,6 @@ details { margin:.6rem 0; } summary { cursor:pointer; padding:.3rem 0; }
 }
 
 .help:empty, .status:empty { min-height:0; margin:0; }
+.unofficial { margin:.4rem 0 0; font-size:.9rem; color:var(--muted); }
+.check { margin:.9rem 0 0; font-size:.9rem; color:var(--muted); }
+footer p { margin:0 0 .3rem; }

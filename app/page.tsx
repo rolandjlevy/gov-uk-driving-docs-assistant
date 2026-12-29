@@ -90,6 +90,7 @@ export default function Home() {
           </form>
           <p id="q-help" className="help">{hint}</p>
           <p role="status" className="status">{status}</p>
+          <p className="unofficial">Unofficial demo. Not affiliated with GOV.UK or the DVLA.</p>
           <div className="chips" role="group" aria-label="Example questions">
             <span className="try">Try:</span>
             {EXAMPLES.map((e) => <button key={e} type="button" disabled={busy} onClick={() => { setQ(e); box.current?.focus(); }}>{e}</button>)}
@@ -112,6 +113,7 @@ export default function Home() {
                   ))}</ol>
                 </div>
               )}
+              <p className="check">Check the linked page before you rely on this.</p>
             </article>
           )}
           {reply && 'status' in reply && reply.status === 'not_covered' && (

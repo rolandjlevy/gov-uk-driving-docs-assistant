@@ -20,11 +20,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <a href="/" className="brand"><span className="logo" aria-hidden="true">D</span>Driving docs assistant</a>
           <Nav />
         </header>
-        <div className="banner" role="note">
-          Unofficial demo. Not affiliated with GOV.UK or the DVLA. Answers come from published GOV.UK pages and may be out of date: always check the linked page.
-        </div>
         <main>{children}</main>
         <footer>
+          <p>Unofficial demo. Not affiliated with GOV.UK or the DVLA. Answers may be out of date: always check the linked page.</p>
           Page text is from GOV.UK under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.
           {' '}<a href="https://github.com/rolandjlevy/gov-uk-driving-docs-assistant">Source</a>
         </footer>
