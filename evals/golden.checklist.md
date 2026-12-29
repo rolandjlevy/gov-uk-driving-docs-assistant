@@ -406,7 +406,7 @@ For each fact: open the link, find the wording, tick the box. When every fact of
 - [ ] **You must write to DVLA; you cannot use the online service without the log book**
   - https://www.gov.uk/sold-bought-vehicle
 
-- [ ] **The letter must give the registration number, make and model, exact sale date, and the new keeper's name and address**
+- [ ] **The letter must give your name and address, the registration number, make and model, exact sale date, and the name and address of the new keeper or motor trader**
   - https://www.gov.uk/sold-bought-vehicle
 
 
