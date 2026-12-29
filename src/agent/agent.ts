@@ -45,6 +45,8 @@ const TOOLS: Anthropic.Tool[] = [
   {
     name: 'finish',
     description: 'Give the final answer. Use status "not_covered" if the pages do not answer the question.',
+    // Strict mode: without it the model sometimes left out "sources", and a good answer became a refusal.
+    strict: true,
     input_schema: {
       type: 'object',
       properties: {
@@ -53,8 +55,9 @@ const TOOLS: Anthropic.Tool[] = [
         sources: { type: 'array', items: { type: 'string' }, description: 'URLs of the pages you relied on. Required when answered.' },
       },
       required: ['status', 'answer', 'sources'],
+      additionalProperties: false,
     },
-  },
+  } as Anthropic.Tool, // the cast is for SDK types that predate "strict"
 ];
 
 export const AGENT_SYSTEM = `You answer UK driving and vehicle questions using ONLY the GOV.UK pages you can search. Never answer from memory.
