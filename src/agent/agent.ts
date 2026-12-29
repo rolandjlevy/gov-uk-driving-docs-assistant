@@ -39,8 +39,8 @@ const TOOLS: Anthropic.Tool[] = [
   },
   {
     name: 'read_page',
-    description: 'Read the full text of one GOV.UK page by URL (use a URL returned by search_docs) when a passage looks relevant but incomplete.',
-    input_schema: { type: 'object', properties: { url: { type: 'string' } }, required: ['url'] },
+    description: 'Read one GOV.UK page by URL (use a URL returned by search_docs) when a passage looks relevant but incomplete. Pass section (a heading from the section list) to read only that section, which is much shorter; leave it out to read the whole page.',
+    input_schema: { type: 'object', properties: { url: { type: 'string' }, section: { type: 'string', description: 'Optional: a section heading, exactly as listed after the search results.' } }, required: ['url'] },
   },
   {
     name: 'finish',
@@ -68,6 +68,15 @@ Judge the status by the specific thing asked. If the pages only give related gui
 const hitText = (hits: SearchHit[]) =>
   hits.length ? hits.map((h, i) => `[${i + 1}] ${h.url}\n${h.pageTitle} > ${h.heading}\n${h.text}`).join('\n\n') : 'No results.';
 
+/** Chunks under a heading: an exact or partial (case-insensitive) match, including its sub-sections ("Heading > Sub"). */
+export function selectSection(chunks: PageChunk[], section: string): PageChunk[] {
+  const want = section.toLowerCase();
+  return chunks.filter((ch) => {
+    const h = ch.heading.toLowerCase();
+    return h === want || h.startsWith(want + ' >') || h.includes(want);
+  });
+}
+
 /** For each page in the hits, list its section headings, so the model can see sections (e.g. a special case) that search missed. */
 export async function sectionMap(deps: Pick<AgentDeps, 'readPage'>, hits: SearchHit[]): Promise<string> {
   const urls = [...new Set(hits.map((h) => h.url))];
@@ -77,7 +86,7 @@ export async function sectionMap(deps: Pick<AgentDeps, 'readPage'>, hits: Search
     const headings = [...new Set(page?.chunks.map((c) => c.heading).filter(Boolean) ?? [])];
     if (headings.length > 1) lines.push(`${url}: ${headings.join(' | ')}`);
   }
-  return lines.length ? `\n\nSections on these pages (use read_page if one may apply to the question):\n${lines.join('\n')}` : '';
+  return lines.length ? `\n\nSections on these pages (if one may apply to the question, use read_page with that section):\n${lines.join('\n')}` : '';
 }
 
 export async function runAgent(deps: AgentDeps, question: string): Promise<AgentResult> {
@@ -123,7 +132,16 @@ export async function runAgent(deps: AgentDeps, question: string): Promise<Agent
           if (!page) { content = 'That URL is not in the document set. Use a URL from search_docs.'; isError = true; }
           else {
             seen.add(normaliseUrl(url));
-            let text = `${page.title}\n\n` + page.chunks.map((ch) => `## ${ch.heading}\n${ch.text}`).join('\n\n');
+            const section = typeof input.section === 'string' ? input.section.trim() : '';
+            const chunks = section ? selectSection(page.chunks, section) : page.chunks;
+            if (section && !chunks.length) {
+              const headings = [...new Set(page.chunks.map((ch) => ch.heading))].join(' | ');
+              content = `No section "${section}" on that page. Its sections: ${headings}`; isError = true;
+              trace.push({ tool: 'read_page', input, summary: 'section not found' });
+              results.push({ type: 'tool_result', tool_use_id: c.id, content, is_error: isError });
+              continue;
+            }
+            let text = `${page.title}\n\n` + chunks.map((ch) => `## ${ch.heading}\n${ch.text}`).join('\n\n');
             if (text.length > MAX_PAGE_CHARS) text = text.slice(0, MAX_PAGE_CHARS) + '\n[page truncated]';
             content = text;
             trace.push({ tool: 'read_page', input, summary: `${text.length} chars` });
