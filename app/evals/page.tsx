@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const metadata = { title: 'Evals · GOV.UK driving docs assistant' };
+export const metadata = { title: 'Evals' };
 
 const SYS = [
   ['model-alone', 'Model alone', 'No search. Answers from memory.'],
@@ -45,8 +45,9 @@ export default function Evals() {
       <p>Each system answers the same {total} hand-written questions. Code scores the citations and refusals, and a language-model judge checks the answer against the key facts a correct answer must state. Answers are judged by <code>{head}</code>.</p>
 
       <h2>Three systems, {total} questions</h2>
-      <table>
-        <thead><tr><th></th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
+      <p className="headline"><strong>Key facts stated: agent {pct(get('agent', head)?.all?.facts)}, one search {pct(get('one-search', head)?.all?.facts)}, no search {pct(get('model-alone', head)?.all?.facts)}.</strong> The sections below show how that was measured and where it falls short.</p>
+      <div className="tw"><table>
+        <thead><tr><th scope="col"><span className="sr">Measure</span></th>{SYS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
         <tbody>
           <tr><td>Key facts stated (0–1)</td>{SYS.map(([s]) => cell(s, 'facts'))}</tr>
           <tr><td>Right page retrieved</td>{SYS.map(([s]) => cell(s, 'retrieval'))}</tr>
@@ -58,36 +59,36 @@ export default function Evals() {
           <tr><td>Input tokens, all {total}</td>{SYS.map(([s]) => cell(s, 'inputTokens', num, true))}</tr>
           <tr><td>Output tokens, all {total}</td>{SYS.map(([s]) => cell(s, 'outputTokens', num, true))}</tr>
         </tbody>
-      </table>
+      </table></div>
       <p className="muted">{SYS.map(([, l, desc]) => `${l}: ${desc}`).join(' ')} Bold is the best value in the row. Cost is shown as tokens, not pounds, because prices change.</p>
 
       {other.length > 0 && (
         <>
           <h2>Does the judge matter?</h2>
-          <table>
-            <thead><tr><th>Key facts stated</th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
+          <div className="tw"><table>
+            <thead><tr><th scope="col">Key facts stated</th>{SYS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
             <tbody>{[head, ...other].map((j) => <tr key={j}><td>{j}{j === head ? ' (headline)' : ''}</td>{SYS.map(([s]) => <td key={s}>{pct(get(s, j)?.all?.facts)}</td>)}</tr>)}</tbody>
-          </table>
+          </table></div>
         </>
       )}
 
       <h2>By question type</h2>
-      <table>
-        <thead><tr><th>Key facts / refusals right</th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
+      <div className="tw"><table>
+        <thead><tr><th scope="col">Key facts / refusals right</th>{SYS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
         <tbody>{TYPES.map((t) => (
           <tr key={t}><td>{t.replace('_', ' ')} ({get('agent', head)?.byType?.[t]?.n ?? '–'})</td>
             {SYS.map(([s]) => { const b = get(s, head)?.byType?.[t]; return <td key={s}>{t === 'not_covered' ? pct(b?.refusalCorrect) : pct(b?.facts)}</td>; })}</tr>
         ))}</tbody>
-      </table>
+      </table></div>
 
       {traps.length > 0 && (
         <>
           <h2>Questions designed to catch mistakes</h2>
           <p>Each lists claims a correct answer must not make. “Clean” means the judge found none of them. It does not mean the whole answer is right.</p>
-          <table>
-            <thead><tr><th>Question</th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
+          <div className="tw"><table>
+            <thead><tr><th scope="col">Question</th>{SYS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
             <tbody>{traps.map((q: any) => <tr key={q.id}><td>{q.id} · {q.question}<br /><span className="muted">Must not say: {q.mustNotSay.join('; ')}</span></td>{SYS.map(([s]) => <td key={s}>{verdict(q[s])}</td>)}</tr>)}</tbody>
-          </table>
+          </table></div>
         </>
       )}
 
@@ -101,8 +102,8 @@ export default function Evals() {
 
       <h2>Every question</h2>
       <details><summary>Show all {total} rows</summary>
-        <table><thead><tr><th>Question</th>{SYS.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
-          <tbody>{d.questions.map((q: any) => <tr key={q.id}><td>{q.id} · {q.question}</td>{SYS.map(([s]) => <td key={s}>{q[s]?.status === 'not_covered' ? 'refused' : pct(q[s]?.facts)}</td>)}</tr>)}</tbody></table>
+        <div className="tw"><table><thead><tr><th scope="col">Question</th>{SYS.map(([, l]) => <th scope="col" key={l}>{l}</th>)}</tr></thead>
+          <tbody>{d.questions.map((q: any) => <tr key={q.id}><td>{q.id} · {q.question}</td>{SYS.map(([s]) => <td key={s}>{q[s]?.status === 'not_covered' ? 'refused' : pct(q[s]?.facts)}</td>)}</tr>)}</tbody></table></div>
       </details>
 
       <h2>What these numbers do not show</h2>

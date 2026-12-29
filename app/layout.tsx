@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
 import './globals.css';
 
+const DESCRIPTION = 'Answers UK driving questions from GOV.UK pages, cites the page, and says so when it is not covered. Unofficial demo.';
 export const metadata = {
-  title: 'GOV.UK driving docs assistant',
-  description: 'Answers UK driving questions from GOV.UK pages, cites the page, and says so when it is not covered. Unofficial demo.',
+  title: { default: 'GOV.UK driving docs assistant', template: '%s · GOV.UK driving docs assistant' },
+  description: DESCRIPTION,
+  openGraph: { title: 'GOV.UK driving docs assistant', description: DESCRIPTION, type: 'website', locale: 'en_GB' },
+  twitter: { card: 'summary', title: 'GOV.UK driving docs assistant', description: DESCRIPTION },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
